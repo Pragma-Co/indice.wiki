@@ -138,7 +138,7 @@ devops | Alterações relacionadas a CI/CD, automação e infraestrutura
 
 <h3> Objetivo</h3>
 <p>Garantir que as funcionalidades desenvolvidas atendam aos requisitos definidos e que alterações futuras não introduzam comportamentos incorretos no sistema.</p>
-<h3>📋 Convenção Utilizada</h3>
+<h3> Convenção Utilizada</h3>
 <p>Os testes devem priorizar o comportamento esperado da aplicação, utilizando uma abordagem orientada ao comportamento.</p>
 <p>A estrutura deve seguir, sempre que aplicável:</p>
 <pre><code class="language-text">Given → When → Then
@@ -212,7 +212,7 @@ Dado  → Quando → Então
 
 <h3>Objetivo</h3>
 <p>Garantir a qualidade, segurança e consistência do código por meio de revisão colaborativa antes da integração das alterações.</p>
-<h3>📋 Regras Gerais</h3>
+<h3> Regras Gerais</h3>
 <ul>
 <li>Todo código desenvolvido deve passar por Pull Request antes do merge.</li>
 <li>Pull Requests devem possuir uma descrição clara da alteração.</li>
@@ -256,9 +256,9 @@ Dado  → Quando → Então
 
 <summary>Clique aqui</summary>
 
-<h3>🎯 Objetivo</h3>
+<h3>Objetivo</h3>
 <p>Automatizar verificações do projeto e garantir que as alterações submetidas ao repositório atendam aos critérios técnicos antes de serem integradas.</p>
-<h3>📋 Processo de Verificação</h3>
+<h3> Processo de Verificação</h3>
 <p>O pipeline de CI/CD deve ser executado durante o fluxo de desenvolvimento para realizar as verificações automatizadas configuradas pelo projeto.</p>
 <p>O pipeline é executado <strong>somente na abertura ou atualização de Pull Requests</strong> direcionados às branches <code>develop</code>, <code>main</code> e <code>release/*</code>. Push diretos em branches de trabalho (<code>feature/*</code>, <code>fix/*</code>, <code>hotfix/*</code>) não disparam o pipeline.</p>
 <p>De forma geral:</p>
