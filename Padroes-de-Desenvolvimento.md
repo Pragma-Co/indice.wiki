@@ -1,17 +1,17 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>📌 Padrões de Desenvolvimento</h1>
-<h2>🌿 Estratégia de Branch</h2>
+<!--StartFragment--><html><head></head><body><h1>Padrões de Desenvolvimento</h1>
+<h2>Estratégia de Branch</h2
 <details>
 
 <summary>Clique aqui</summary>
 
-<h3>🎯 Objetivo</h3>
+<h3> Objetivo</h3>
 <p>Organizar o desenvolvimento das funcionalidades, correções e entregas do projeto, permitindo que cada integrante trabalhe de forma isolada e garantindo que alterações sejam validadas antes de chegarem à versão principal da aplicação.</p>
 <h3>📋 Convenção Utilizada</h3>
 <p>O projeto utiliza o <strong>Gitflow</strong> como estratégia de gerenciamento de branches.</p>
 <p>O fluxo permite separar o desenvolvimento das funcionalidades da versão estável do sistema, utilizando branches específicas para cada finalidade.</p>
-<h3>🌳 Estrutura de Branches</h3>
+<h3> Estrutura de Branches</h3>
 <pre><code class="language-text">main
   │
   └── develop
@@ -29,11 +29,11 @@
 <li><strong><code>release/*</code></strong>: utilizada quando necessário preparar uma nova versão para produção (ajustes finais, testes de homologação) antes do merge em <code>main</code>.</li>
 <li><strong><code>hotfix/*</code></strong>: utilizada quando necessário corrigir problemas críticos identificados em produção, permitindo correção rápida direto a partir da <code>main</code>, com merge posterior de volta em <code>main</code> e <code>develop</code>.</li>
 </ul>
-<h3>📁 Formato Padrão</h3>
+<h3> Formato Padrão</h3>
 <p>As branches de trabalho devem seguir o formato:</p>
 <pre><code class="language-text">&lt;tipo&gt;/&lt;id&gt;-descrição-curta-em-inglês
 </code></pre>
-<h3>✍️ Exemplos</h3>
+<h3> Exemplos</h3>
 <p>Para uma nova funcionalidade:</p>
 <pre><code class="language-text">feature/12-document-search
 </code></pre>
@@ -43,7 +43,7 @@
 <p>Para uma alteração de documentação:</p>
 <pre><code class="language-text">docs/21-update-installation-guide
 </code></pre>
-<h3>🔄 Fluxo de Desenvolvimento</h3>
+<h3> Fluxo de Desenvolvimento</h3>
 <p>O desenvolvimento de uma funcionalidade segue, de forma geral, o fluxo:</p>
 <pre><code class="language-text">develop
    ↓
@@ -73,12 +73,12 @@ main
 
 <summary>Clique aqui</summary>
 
-<h3>🎯 Objetivo</h3>
+<h3> Objetivo</h3>
 <p>Padronizar as mensagens de commit para facilitar a leitura do histórico, a rastreabilidade das alterações e a identificação do propósito de cada modificação.</p>
-<h3>📋 Convenção Utilizada</h3>
+<h3> Convenção Utilizada</h3>
 <p>O projeto utiliza o padrão <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits</a>.</p>
 <p>As mensagens devem ser escritas em inglês, de forma objetiva e representar claramente a alteração realizada.</p>
-<h3>📁 Formato Padrão</h3>
+<h3> Formato Padrão</h3>
 <p>Quando houver uma tarefa ou card relacionado:</p>
 <pre><code class="language-text">&lt;tipo&gt;(#&lt;id&gt;): &lt;mensagem curta em inglês&gt;
 </code></pre>
@@ -92,9 +92,9 @@ main
 <pre><code class="language-text">docs(RF1): document multidimensional search
 </code></pre>
 <blockquote>
-<p>⚠️ <strong>Prioridade:</strong> quando a alteração possuir tanto um card/tarefa quanto um requisito (RF/RNF) associado, deve-se utilizar sempre o <code>#id</code> do card no commit, garantindo rastreabilidade com o board/ferramenta de gestão utilizada pelo time.</p>
+<p> <strong>Prioridade:</strong> quando a alteração possuir tanto um card/tarefa quanto um requisito (RF/RNF) associado, deve-se utilizar sempre o <code>#id</code> do card no commit, garantindo rastreabilidade com o board/ferramenta de gestão utilizada pelo time.</p>
 </blockquote>
-<h3>✍️ Exemplos</h3>
+<h3> Exemplos</h3>
 <pre><code class="language-text">feat(#12): add document search filters
 </code></pre>
 <pre><code class="language-text">fix(#18): prevent unauthorized document access
@@ -105,7 +105,7 @@ main
 </code></pre>
 <pre><code class="language-text">devops(#30): update CI/CD workflow
 </code></pre>
-<h3>✅ Tipos de Commit</h3>
+<h3> Tipos de Commit</h3>
 
 Tipo | Descrição
 -- | --
@@ -119,7 +119,7 @@ chore | Tarefas auxiliares, dependências e configurações
 devops | Alterações relacionadas a CI/CD, automação e infraestrutura
 
 
-<h3>📌 Boas Práticas</h3>
+<h3> Boas Práticas</h3>
 <ul>
 <li>Utilizar verbos no imperativo.</li>
 <li>Manter a primeira linha curta e objetiva.</li>
@@ -130,13 +130,13 @@ devops | Alterações relacionadas a CI/CD, automação e infraestrutura
 
 </details>
 
-<h2>🧪 Testes</h2>
+<h2> Testes</h2>
 
 <details>
 
 <summary>Clique aqui</summary>
 
-<h3>🎯 Objetivo</h3>
+<h3> Objetivo</h3>
 <p>Garantir que as funcionalidades desenvolvidas atendam aos requisitos definidos e que alterações futuras não introduzam comportamentos incorretos no sistema.</p>
 <h3>📋 Convenção Utilizada</h3>
 <p>Os testes devem priorizar o comportamento esperado da aplicação, utilizando uma abordagem orientada ao comportamento.</p>
@@ -144,7 +144,7 @@ devops | Alterações relacionadas a CI/CD, automação e infraestrutura
 <pre><code class="language-text">Given → When → Then
 Dado  → Quando → Então
 </code></pre>
-<h3>🐍 Backend</h3>
+<h3> Backend</h3>
 <p>Para o backend em Python/Django, os testes unitários devem contemplar, quando aplicável:</p>
 <p><strong>Obrigatório testar:</strong></p>
 <ul>
@@ -172,7 +172,7 @@ Dado  → Quando → Então
     # Then
     assert resultado
 </code></pre>
-<h3>🖥️ Frontend</h3>
+<h3>Frontend</h3>
 <p>Para o frontend desenvolvido em Vue/TypeScript, os testes devem validar o comportamento das funcionalidades e componentes, contemplando, quando aplicável:</p>
 <ul>
 <li>interação do usuário;</li>
@@ -192,7 +192,7 @@ Dado  → Quando → Então
   })
 })
 </code></pre>
-<h3>📌 Boas Práticas</h3>
+<h3> Boas Práticas</h3>
 <ul>
 <li>Utilizar nomes de testes descritivos.</li>
 <li>Priorizar testes de comportamento.</li>
@@ -204,13 +204,13 @@ Dado  → Quando → Então
 
 </details>
 
-<h2>👀 Code Review</h2>
+<h2> Code Review</h2>
 
 <details>
 
 <summary>Clique aqui</summary>
 
-<h3>🎯 Objetivo</h3>
+<h3>Objetivo</h3>
 <p>Garantir a qualidade, segurança e consistência do código por meio de revisão colaborativa antes da integração das alterações.</p>
 <h3>📋 Regras Gerais</h3>
 <ul>
@@ -222,7 +222,7 @@ Dado  → Quando → Então
 <li>O merge deve ocorrer somente após as verificações necessárias do CI/CD e aprovação do Code Review.</li>
 <li>Alterações que não atendam aos critérios de aceite devem retornar para ajustes.</li>
 </ul>
-<h3>✅ Checklist</h3>
+<h3>Checklist</h3>
 <ul>
 <li>[ ] Critérios de aceite atendidos?</li>
 <li>[ ] Código funcionando conforme esperado?</li>
@@ -238,7 +238,7 @@ Dado  → Quando → Então
 <li>[ ] Commit seguindo o padrão definido?</li>
 <li>[ ] Alteração pronta para integração?</li>
 </ul>
-<h3>👍 Boas Práticas</h3>
+<h3> Boas Práticas</h3>
 <ul>
 <li>Evitar merge direto na <code>main</code>.</li>
 <li>Manter Pull Requests focados em uma alteração lógica.</li>
@@ -250,7 +250,7 @@ Dado  → Quando → Então
 
 </details>
 
-<h2>🔄 CI/CD</h2>
+<h2> CI/CD</h2>
 
 <details>
 
@@ -278,7 +278,7 @@ Sucesso      Falha
    ↓           ↓
 Integração   Correção
 </code></pre>
-<h3>✅ Objetivos das Verificações</h3>
+<h3> Objetivos das Verificações</h3>
 <p>O pipeline deve contribuir para:</p>
 <ul>
 <li>identificar falhas de build;</li>
@@ -287,12 +287,12 @@ Integração   Correção
 <li>reduzir a possibilidade de integração de código com problemas;</li>
 <li>manter a qualidade do código durante o desenvolvimento.</li>
 </ul>
-<h3>📌 Regra</h3>
+<h3> Regra</h3>
 <p>Alterações que apresentarem falhas nas verificações obrigatórias do pipeline devem ser corrigidas antes da integração.</p>
 
 </details>
 
-<h2>✅ Definition of Ready (DoR)</h2>
+<h2>Definition of Ready (DoR)</h2>
 
 <details>
 
@@ -311,24 +311,10 @@ Integração   Correção
 
 </details>
 
-<h2>✅ Definition of Done (DoD)</h2>
-
-<details>
-
-<summary>Clique aqui</summary>
-
-<p>Uma User Story ou tarefa é considerada concluída quando:</p>
-<ul>
-<li>[ ] Todos os critérios de aceite foram atendidos.</li>
-<li>[ ] O código está completo e funcional.</li>
-<li>[ ] Testes unitários foram implementados (conforme critérios de obrigatoriedade definidos) e estão passando.</li>
-<li>[ ] O Code Review foi aprovado.</li>
-<li>[ ] A alteração foi integrada e testada na branch de staging.</li>
-<li>[ ] Não existem erros críticos ou comportamentos inconsistentes conhecidos.</li>
-<li>[ ] A documentação necessária foi atualizada.</li>
-<li>[ ] A entrega correspondente foi realizada conforme as exigências do projeto.</li>
-</ul>
-<p>A definição completa está disponível na documentação de <a href="https://claude.ai/DoR%20%26%20DoD/README.md">DoR e DoD</a>.</p>
-
-</details>
-
+## Definition of Ready (DoR)
+ 
+Consulte a definição completa em [DoR e DoD](https://github.com/Pragma-Co/indice/tree/main/documentation/DoR%20%26%20DoD).
+ 
+## Definition of Done (DoD)
+ 
+Consulte a definição completa em [DoR e DoD](https://github.com/Pragma-Co/indice/tree/main/documentation/DoR%20%26%20DoD).
