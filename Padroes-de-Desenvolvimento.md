@@ -68,7 +68,7 @@ main
 <p>As alterações não devem ser realizadas diretamente na branch <code>main</code>.</p>
 <p>O <strong>CI/CD</strong> é utilizado como mecanismo de verificação automática das alterações antes da integração, contribuindo para identificar falhas de build, testes ou outras verificações configuradas no pipeline.</p>
 </details>
-<h2>💬 Padrões de Commit</h2>
+<h2> Padrões de Commit</h2>
 <details>
 
 <summary>Clique aqui</summary>
