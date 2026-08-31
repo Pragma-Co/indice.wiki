@@ -1,7 +1,7 @@
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Padrões de Desenvolvimento</h1>
-<h2>Estratégia de Branch</h2
+<h2>Estratégia de Branch</h2>
 <details>
 
 <summary>Clique aqui</summary>
