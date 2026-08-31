@@ -8,7 +8,7 @@
 
 <h3> Objetivo</h3>
 <p>Organizar o desenvolvimento das funcionalidades, correções e entregas do projeto, permitindo que cada integrante trabalhe de forma isolada e garantindo que alterações sejam validadas antes de chegarem à versão principal da aplicação.</p>
-<h3>📋 Convenção Utilizada</h3>
+<h3> Convenção Utilizada</h3>
 <p>O projeto utiliza o <strong>Gitflow</strong> como estratégia de gerenciamento de branches.</p>
 <p>O fluxo permite separar o desenvolvimento das funcionalidades da versão estável do sistema, utilizando branches específicas para cada finalidade.</p>
 <h3> Estrutura de Branches</h3>
