@@ -1,14 +1,15 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Documentação das Sprints</h1>
-<h2>Sprint 1 (07/09/2026 - 27/09/2026)</h2>
+<!--StartFragment--><html><head></head><body><h1></h1>
+<h2>Sprint 1 (September 7 - September 27, 2026)</h2>
 
 <details>
-<summary>Clique aqui</summary>
+<summary>Click here</summary>
 
-<h3>Desafio</h3>
+<h3>Challenge</h3>
 <p>TODO</p>
-<h3>Backlog da Sprint</h3>
+
+<h3>Sprint Backlog</h3>
 
 Rank | Priority | User Story | Story Points | Client Requirement | DoR
 -- | -- | -- | -- | -- | --
@@ -20,12 +21,12 @@ TODO | TODO | TODO | TODO | TODO | TODO
 
 </details>
 
-## Sprint 2 (05/10/2026 - 25/10/2026)
+## Sprint 2 (October 5 - October 25, 2026)
  
 <details>
-<summary>Clique aqui</summary>
+<summary>Click here</summary>
  
-### Backlog da Sprint
+### Sprint Backlog
  
 | Rank | Priority | User Story | Story Points | Client Requirement | DoR |
 | - | - | - | - | - | - |
@@ -37,13 +38,13 @@ TODO
 
 </details>
 
-## Sprint 3 (02/11/2026 - 22/11/2026)
+## Sprint 3 (November 2 - November 22, 2026)
  
 <details>
-<summary>Clique aqui</summary>
+<summary>Click here</summary>
 
 
-### Backlog da Sprint
+### Sprint Backlog
  
 | Rank | Priority | User Story | Story Points | Client Requirement | DoR |
 | - | - | - | - | - | - |
