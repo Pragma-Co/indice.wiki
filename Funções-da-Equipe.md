@@ -19,3 +19,22 @@
 ## SM (Scrum Master)
 
 - Deve observar por impedimentos de tarefas da sprint atual e futura, e atuar como ponto de suporte para estes casos. Seu foco é que o produto esteja caminhando conforme esperado.
+
+## Capacidade do time — Sprint 1
+ 
+Horas dedicadas à API fora da Fatec (por pessoa/semana):
+ 
+| Membro | Horas |
+| - | - |
+| Tiago | 6h |
+| João | 6h |
+| Luiz | 4h |
+| Augusto | 3h |
+| Isa | 2h |
+| Alex | 2h |
+| Davi | 1h |
+| **Total extra** | **24h** |
+ 
+- Tempo dedicado durante a Fatec: 9h/dia × 7 pessoas = 63h/semana
+- Total extra: 24h + 63h = 87h/semana
+- Sprint 1 → 87h × 3 = 261h de capacidade total
