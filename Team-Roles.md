@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Team Roles</h1>
+<!--StartFragment--><html><head></head><body><h1></h1>
 <h2>Developers</h2>
 <ul>
 <li>Tasks are tracked in Jira.</li>
