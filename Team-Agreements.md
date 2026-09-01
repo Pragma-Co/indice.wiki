@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Team Agreements</h1>
+<!--StartFragment--><html><head></head><body><h1></h1>
 <h2>Team Agreement: Criteria for Continued Membership and Engagement</h2>
 <p>This document establishes the rules of conduct, responsibilities, and consequences for failing to meet obligations during the project's Sprints.</p>
 <h3>1. Golden Rule: Mandatory Delivery</h3>
