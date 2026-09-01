@@ -1,15 +1,15 @@
 # Índice
  
-Sistema de gestão e cruzamento inteligente de documentação técnica, desenvolvido em parceria com a **Akaer** — empresa de engenharia e tecnologia dos setores aeroespacial, de defesa e industrial.
+Intelligent technical document management and cross-referencing system, developed in partnership with Akaer — an engineering and technology company in the aerospace, defense, and industrial sectors.
  
-## Sobre o projeto
+## About the project
  
-A gestão de documentos técnicos é uma atividade demorada devido ao volume e à complexidade dos conceitos envolvidos. Atualmente, profissionais precisam ler documentos e associá-los manualmente a normas técnicas e arquivos similares nas bases da empresa, além de atribuir tags para facilitar buscas futuras — um processo manual, custoso e sujeito a erros.
+Technical document management is a time-consuming activity due to the volume and complexity of the concepts involved. Currently, professionals must read documents and manually associate them with technical standards and similar files within the company's databases, as well as assign tags to facilitate future searches — a manual process that is costly and error-prone.
  
-O **Índice** propõe otimizar a leitura, o cruzamento e a interpretação de documentações complexas (jurídicas, técnicas, normativas e qualitativas), reduzindo o tempo de análise e acelerando a tomada de decisão com segurança, por meio de:
+Índice aims to optimize the reading, cross-referencing, and interpretation of complex documentation (legal, technical, normative, and qualitative), reducing analysis time and accelerating decision-making securely, through:
  
-- Ingestão e processamento de múltiplos formatos (PDF, Word, Excel);
-- Cruzamento automatizado de dados via Inteligência Artificial;
-- Controle de acesso e segurança rigorosos (Intranet, restrição de download/cópia);
-- Gestão de normas técnicas, siglas internacionais (ex: FAA) e conformidade com a LGPD.
-> Conteúdo desta seção com base no README do projeto — pode ser expandido conforme a documentação evoluir.
+- Ingestion and processing of multiple formats (PDF, Word, Excel);
+- Automated data cross-referencing via Artificial Intelligence;
+- Strict access control and security (Intranet, download/copy restrictions);
+- Management of technical standards, international acronyms (such as FAA), and LGPD compliance.
+> Content in this section is based on the project's README — it may be expanded as the documentation evolves.
