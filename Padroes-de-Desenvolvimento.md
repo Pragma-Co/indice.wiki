@@ -292,24 +292,6 @@ Integração   Correção
 
 </details>
 
-<h2>Definition of Ready (DoR)</h2>
-
-<details>
-
-<summary>Clique aqui</summary>
-
-<p>Uma User Story ou tarefa está pronta para desenvolvimento quando:</p>
-<ul>
-<li>[ ] Critérios de aceite estão definidos e acordados pelo time.</li>
-<li>[ ] Subtarefas foram identificadas e divididas quando necessário.</li>
-<li>[ ] Design aprovado está disponível, quando aplicável.</li>
-<li>[ ] Modelagem do banco de dados está concluída, quando houver alteração ou inclusão de dados.</li>
-<li>[ ] Regras de negócio estão claras e documentadas.</li>
-<li>[ ] Não existem dependências ou bloqueios pendentes.</li>
-</ul>
-<p>A definição completa está disponível na documentação de <a href="https://claude.ai/DoR%20%26%20DoD/README.md">DoR e DoD</a>.</p>
-
-</details>
 
 ## Definition of Ready (DoR)
  
