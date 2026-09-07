@@ -27,20 +27,18 @@
 
 Member | Hours
 -- | --
-Tiago | 6h
 João | 6h
 Luiz | 4h
 Augusto | 3h
-Isa | 2h
 Alex | 2h
 Davi | 1h
-Total extra | 24h
+Total extra | 16h
 
 
 <ul>
-<li>Time dedicated during Fatec: 9h/day × 7 people = 63h/week</li>
-<li>Total extra: 24h + 63h = 87h/week</li>
-<li>Sprint 1 → 87h × 3 = 261h of total capacity</li>
+<li>Time dedicated during Fatec: 9h/day × 5 people = 45h/week</li>
+<li>Total extra: 16h + 45h = 61h/week</li>
+<li>Sprint 1 → 61h × 3 = 183h of total capacity</li>
 </ul></body></html><!--EndFragment-->
 </body>
 </html>
