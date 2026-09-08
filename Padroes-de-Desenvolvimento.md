@@ -35,7 +35,7 @@
 </code></pre>
 <h3> Exemplos</h3>
 <p>Para uma nova funcionalidade:</p>
-<pre><code class="language-text">feature/12-document-search
+<pre><code class="language-text">feat/12-document-search
 </code></pre>
 <p>Para uma correção:</p>
 <pre><code class="language-text">fix/18-document-access-validation
