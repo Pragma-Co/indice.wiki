@@ -27,7 +27,14 @@
 <details>
 <summary>Click here</summary>
 
-<p>TODO</p>
+<ul>
+<li>RNF1 – Search Performance &amp; Low Latency</li>
+<li>RNF2 – Asynchronous Document &amp; Ingestion Processing</li>
+<li>RNF3 – AI Privacy &amp; Data Isolation</li>
+<li>RNF4 – Corporate Intranet Security &amp; Need-to-Know Access</li>
+<li>RNF5 – Immutable Audit Trails &amp; Regulatory Compliance</li>
+<li>RNF6 – Document Integrity &amp; Revision Status Feedback</li>
+</ul>
 
 </details>
 
