@@ -13,9 +13,15 @@
 | Luiz | [SCRUM-11] Metadata Form Interface and Rendering of Ingested Files | Today | None |
 | João | [SCRUM-8] Upload Endpoint / [SCRUM-26] Duplicate File Control | Between today and tomorrow | None |
 
-### 📆 Week 1 (09/09) - In-Person Daily
+### 📆 Week 1 (09/09) - Written Daily
 
-*(fill in after the meeting)*
+| Member | Card | Status | New Card Taken | Delivery Estimate | Blocker |
+|---|---|---|---|---|---|
+| Davi Soares | [SCRUM-49] DER Modeling | Delivered | [SCRUM-50] Database Configuration | Today | Me |
+| Luiz | [SCRUM-11] Metadata Form Interface and Rendering of Ingested Files | In Progress (99% — PR pending review, shared with the group last night) | [SCRUM-28] Confirmation Interface, Attribute Review and Preview | Today | None |
+| Augusto | [SCRUM-13] Quick Filters Support Endpoint for Home / [SCRUM-12] Search Fields with Basic Filtering | Not Started (0%) | — | — | Database modeling |
+| João | [SCRUM-8] File Upload with Validation | Delivered | [SCRUM-11] Duplicate Control | — | Davi's card and SCRUM-8 |
+| Alex | [SCRUM-9] Document Upload Interface | In Progress (99% — only review left, fixes done) | [SCRUM-32] My Documents Interface | Between today and tomorrow | None |
 
 ### 📆 Week 1 (09/11) - Written Daily
 
