@@ -2,7 +2,7 @@
 
 ## Sprint 1
 
-### 📆 Week 1 (09/08) - Written Daily
+###  Week 1 (09/08) - Written Daily
 *(Replacing the 09/07 daily, which was a holiday)*
 
 | Member | Card(s) | Delivery Estimate | Blocker |
@@ -13,7 +13,7 @@
 | Luiz | [SCRUM-11] Metadata Form Interface and Rendering of Ingested Files | Today | None |
 | João | [SCRUM-8] Upload Endpoint / [SCRUM-26] Duplicate File Control | Between today and tomorrow | None |
 
-### 📆 Week 1 (09/09) - Written Daily
+###  Week 1 (09/09) - Written Daily
 
 | Member | Card | Status | New Card Taken | Delivery Estimate | Blocker |
 |---|---|---|---|---|---|
@@ -24,7 +24,7 @@
 | Alex | [SCRUM-9] Document Upload Interface | In Progress (99% — only review left, fixes done) | [SCRUM-32] My Documents Interface | Between today and tomorrow | None |
 
 
-### 📆 Week 1 (09/11) - Written Daily
+###  Week 1 (09/11) - Written Daily
 
 | Member | Card | Status | Blocker |
 |---|---|---|---|
@@ -45,7 +45,7 @@
 | Luiz | [SCRUM-33] Navbar / [SCRUM-28] Confirmation Interface | Merged (Delivered, merge conflict resolved) | — | Mineda's exam (no new development until 09/16) |
 | Davi | [SCRUM-51] Configure CI | Merged (Delivered) | — | Mineda's exam (no new development until 09/16) |
  
-## 📝 Daily Report — 09/14
+##  Daily Report — 09/14
  
 Today's daily marked the closing of several open cards: João, Luiz, and Davi merged their respective cards (SCRUM-26, SCRUM-33 + SCRUM-28, and SCRUM-51), representing a solid volume of consolidated deliveries since the start of the sprint. Luiz had a merge conflict between SCRUM-33 and SCRUM-28, but managed to resolve it.
  
@@ -63,7 +63,7 @@ Augusto already has his next card defined (SCRUM-15 — Document Details Screen 
 - PR description in English
 - Include the Jira card link in the PR description
 
-### 📆 Week 2 (09/16) - Written Daily
+###  Week 2 (09/16) - Written Daily
 
 | Member | Card | Status | New Card Taken | Delivery Estimate | Blocker |
 |---|---|---|---|---|---|
