@@ -138,6 +138,80 @@ main
 
 </details>
 
+<h2>Pull Request Guidelines</h2>
+<details>
+
+<summary>Click here</summary>
+
+<h3>Best Practices</h3>
+
+<ul>
+<li><strong>Assignee:</strong> assign the PR to the developer responsible for the implementation.</li>
+<li><strong>Draft:</strong> if the implementation is not yet complete or the PR is not ready for review, open it as a Draft.</li>
+<li><strong>Title:</strong> follow the team's defined naming convention.</li>
+<li><strong>Description:</strong> write the description in English using the template below.</li>
+<li><strong>Jira:</strong> include the link to the related Jira card in the PR description.</li>
+<li><strong>Screenshots:</strong> add screenshots when there are visual changes to the interface.</li>
+<li><strong>Validation:</strong> provide the validations and tests performed.</li>
+</ul>
+
+<h3>PR Title</h3>
+
+<p>Suggested format, following the convention already used by the team:</p>
+
+<pre><code class="language-text">&lt;type&gt;(#&lt;card-number&gt;): &lt;short-description&gt;</code></pre>
+
+<p><strong>Examples:</strong></p>
+
+<ul>
+<li><code>feat(#26): control of duplicate files</code></li>
+<li><code>fix(#18): validate document access</code></li>
+<li><code>docs(#21): update installation guide</code></li>
+</ul>
+
+<h3>Description Template</h3>
+
+<p>Use the template below as a reference and adapt the content according to the card and the changes implemented.</p>
+
+<pre><code class="language-markdown">## Summary
+
+Brief description of what this PR delivers.
+
+## Jira
+
+[SCRUM-XX](link-to-the-jira-card)
+
+## Changes
+
+- Change 1
+- Change 2
+- Change 3
+
+### How it was implemented
+
+- Implementation detail 1
+- Implementation detail 2
+
+## How to test
+
+1. Step 1
+2. Step 2
+3. Run the relevant tests and validation commands.
+
+## Screenshots
+
+*(Add screenshots if applicable.)*
+
+## Validation
+
+- [ ] Build completed successfully
+- [ ] Tests completed successfully
+</code></pre>
+
+</details>
+
+
+
 <h2> Testing</h2>
 
 <details>
