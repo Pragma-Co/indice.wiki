@@ -67,9 +67,9 @@ Augusto already has his next card defined (SCRUM-15 — Document Details Screen 
 
 | Member | Card | Status | New Card Taken | Delivery Estimate | Blocker |
 |---|---|---|---|---|---|
-| Augusto | [SCRUM-15] Interface da Tela de Detalhes do Documento e Visualizador Integrado | Not Started (0%) | — | Sunday | None |
-| Alex | [SCRUM-46] Avisos de alerta para o usuário | In Progress (5%) | — | Today | None |
-| Davi | [SCRUM-14] Leitura da doc | Not Started (0%) | — | Friday | Unknown |
-| João | [SCRUM-41] Endpoint de Detalhes do Documento e Controle de Permissão de Acesso | Not Started (0%) | — | Friday | None |
-| Luiz | [SCRUM-29] Validação de Metadados, Geração do Código Identificador | In Progress (0%) | — | Today | None |
+| Augusto | [SCRUM-15] Document Detail Screen Interface and Integrated Viewer | Not Started (0%) | — | Sunday | None |
+| Alex | [SCRUM-46] User Alert Notifications | In Progress (5%) | — | Today | None |
+| Davi | [SCRUM-14] Documentation Reading | Not Started (0%) | — | Friday | Unknown |
+| João | [SCRUM-41] Document Details Endpoint and Access Permission Control | Not Started (0%) | — | Friday | None |
+| Luiz | [SCRUM-29] Metadata Validation, Identifier Code Generation | In Progress (0%) | — | Today | None |
  
