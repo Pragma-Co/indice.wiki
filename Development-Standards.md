@@ -112,7 +112,7 @@ main
 </code></pre>
 <pre><code class="language-text">docs(FR2): update document processing documentation
 </code></pre>
-<pre><code class="language-text">devops(#30): update CI/CD workflow
+<pre><code class="language-text">ci(#30): update CI/CD workflow
 </code></pre>
 <h3> Commit Types</h3>
 
@@ -125,7 +125,7 @@ main
 | refactor | Refactoring without functional changes                |
 | test     | Adding or modifying tests                             |
 | chore    | Auxiliary tasks, dependencies, and configurations     |
-| devops   | CI/CD, automation, and infrastructure-related changes |
+| ci       | CI/CD, automation, and infrastructure-related changes |
 
 <h3> Best Practices</h3>
 <ul>
