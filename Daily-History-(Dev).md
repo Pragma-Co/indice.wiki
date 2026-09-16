@@ -24,7 +24,7 @@
 | Alex | [SCRUM-9] Document Upload Interface | In Progress (99% — only review left, fixes done) | [SCRUM-32] My Documents Interface | Between today and tomorrow | None |
 
 
-### 📆 Week 1 (09/11) - In-Person Daily
+### 📆 Week 1 (09/11) - Written Daily
 
 | Member | Card | Status | Blocker |
 |---|---|---|---|
@@ -62,4 +62,14 @@ Augusto already has his next card defined (SCRUM-15 — Document Details Screen 
 - A PR for an unfinished card should be opened as Draft
 - PR description in English
 - Include the Jira card link in the PR description
+
+### 📆 Week 2 (09/16) - Written Daily
+
+| Member | Card | Status | New Card Taken | Delivery Estimate | Blocker |
+|---|---|---|---|---|---|
+| Augusto | [SCRUM-15] Interface da Tela de Detalhes do Documento e Visualizador Integrado | Not Started (0%) | — | Sunday | None |
+| Alex | [SCRUM-46] Avisos de alerta para o usuário | In Progress (5%) | — | Today | None |
+| Davi | [SCRUM-14] Leitura da doc | Not Started (0%) | — | Friday | Unknown |
+| João | [SCRUM-41] Endpoint de Detalhes do Documento e Controle de Permissão de Acesso | Not Started (0%) | — | Friday | None |
+| Luiz | [SCRUM-29] Validação de Metadados, Geração do Código Identificador | In Progress (0%) | — | Today | None |
  
