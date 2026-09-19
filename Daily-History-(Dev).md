@@ -72,4 +72,17 @@ Augusto already has his next card defined (SCRUM-15 — Document Details Screen 
 | Davi | [SCRUM-14] Documentation Reading | Not Started (0%) | — | Friday | Unknown |
 | João | [SCRUM-41] Document Details Endpoint and Access Permission Control | Not Started (0%) | — | Friday | None |
 | Luiz | [SCRUM-29] Metadata Validation, Identifier Code Generation | In Progress (0%) | — | Today | None |
+
+### 📆 Week 2 (09/18) - Written Daily
+
+| Member | Card | Status | Delivery Estimate | Blocker |
+|---|---|---|---|---|
+| João | [SCRUM-41] Document Details Endpoint and Access Permission Control | In Progress (99%) | — | Ready for PR |
+| João | [SCRUM-15] Details Screen Interface | In Progress (99%) | — | Ready for PR |
+| Davi Soares | [SCRUM-14] Document Reading | In Progress (5%) | — | Very new concepts |
+| Alex | [SCRUM-46] User Alert Notifications | In Progress (99%) | 09/24 | Depends on SCRUM-25 and SCRUM-45 (aligned with SM — card stays open until dependencies are done) |
+| Alex | [SCRUM-25] Suggestions Screen Implementation | In Progress (90%) | Today | None |
+| Augusto | [SCRUM-34] Quick Action Buttons and Home Redirect | In Progress (99%, Code Review) | As soon as approved | None |
+| Augusto | [SCRUM-14] Document Details Screen Interface and Integrated Viewer | In Progress (99%, Code Review) | As soon as approved | None |
+| Luiz | [SCRUM-31] Form Submission Notifications and Redirect | In Progress (90%) | Today | None |
  
