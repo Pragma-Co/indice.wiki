@@ -85,4 +85,20 @@ Augusto already has his next card defined (SCRUM-15 — Document Details Screen 
 | Augusto | [SCRUM-34] Quick Action Buttons and Home Redirect | In Progress (99%, Code Review) | As soon as approved | None |
 | Augusto | [SCRUM-14] Document Details Screen Interface and Integrated Viewer | In Progress (99%, Code Review) | As soon as approved | None |
 | Luiz | [SCRUM-31] Form Submission Notifications and Redirect | In Progress (90%) | Today | None |
+
+### 📆 Week 3 (09/21) - In-Person Daily
+
+| Member | Card | Status/Kanban Column | % Complete | Delivery Estimate | Blocker |
+|---|---|---|---|---|---|
+| Alex | [SCRUM-43] Friendly Error Handling for Loading and Suggestions | In Progress | — | — | None |
+| Alex | [SCRUM-46] User Alert Notifications | Blocked | — | — | Depends on SCRUM-25 (already merged) and SCRUM-45 (Davi, in progress) — unblocks once Davi finishes |
+| Augusto | [SCRUM-44] Document Viewer Interface with Pagination | Starting tomorrow (09/22) | 0% | — | None |
+| Davi Soares | [SCRUM-45] Consume and Load Suggestions | In Progress (PR pending) | 1% | 09/23 | None |
+| João | [SCRUM-27] Event Log Registration (back) | In Progress (PR pending) | 98% | Wednesday | Frontend errors (said he'll resolve it himself) |
+| Luiz | [SCRUM-36] Direct Search Endpoint (back) | In Progress | — | — | None |
+| Luiz | [SCRUM-30] Event Log Registration (back) | In Progress | — | — | None |
+| Luiz | [SCRUM-37] Listing Endpoint (back) | In Progress | — | — | None |
+| Luiz | [SCRUM-35] Listing Interface (front) | In Progress | — | — | None |
+
+**Backlog card (to do):** [SCRUM-47] Visual Restriction Layer and Access Request
  
