@@ -101,4 +101,14 @@ Augusto already has his next card defined (SCRUM-15 — Document Details Screen 
 | Luiz | [SCRUM-35] Listing Interface (front) | In Progress | — | — | None |
 
 **Backlog card (to do):** [SCRUM-47] Visual Restriction Layer and Access Request
+
+### 📆 Week 3 (09/23) - Written Daily
+
+| Member | Card | Status | % Complete | Delivery Estimate | Blocker |
+|---|---|---|---|---|---|
+| Augusto | [SCRUM-44] Document Viewer Interface with Pagination | In Progress | 40% | By Friday | Figuring out how to handle .doc file viewing |
+| Alex | [SCRUM-43] Friendly Error Handling for Loading and Suggestions | In Progress | 99% | — | Code review requested |
+| João | [SCRUM-27] User Log Registration | In Progress | 95% | Today | Just needs to fix conflicts |
+| Davi Soares | [SCRUM-45] AI Suggestions Frontend | In Progress | 90% | Today | Struggling with frontend, having trouble with v-if |
+| Luiz | [SCRUM-47] Visual Restriction Layer and Access Request | In Progress | 90% | — | Waiting on SCRUM-44 (Document Viewer Interface) to check for potential conflicts |
  
