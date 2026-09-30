@@ -111,4 +111,14 @@ Augusto already has his next card defined (SCRUM-15 — Document Details Screen 
 | João | [SCRUM-27] User Log Registration | In Progress | 95% | Today | Just needs to fix conflicts |
 | Davi Soares | [SCRUM-45] AI Suggestions Frontend | In Progress | 90% | Today | Struggling with frontend, having trouble with v-if |
 | Luiz | [SCRUM-47] Visual Restriction Layer and Access Request | In Progress | 90% | — | Waiting on SCRUM-44 (Document Viewer Interface) to check for potential conflicts |
+
+### 📆 Week 3 (09/25) - Written Daily
+
+| Member | Card | Status | % Complete | Blocker |
+|---|---|---|---|---|
+| Davi Soares | [SCRUM-45] AI Suggestions Frontend | Delivered | — | — |
+| Augusto | N/A - Document viewing fix and minor fixes | In Progress | — | — |
+| João | N/A - Upload/review/duplicate fix (front and back) | In Progress | — | Waiting on Code Review |
+| Alex | [SCRUM-43] Friendly Error Handling for Loading and Suggestions | Delivered | 100% | — |
+| Luiz | [SCRUM-47] Visual Restriction Layer and Access Request | Delivered | 100% | — |
  
