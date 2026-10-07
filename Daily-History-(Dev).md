@@ -121,4 +121,27 @@ Augusto already has his next card defined (SCRUM-15 — Document Details Screen 
 | João | N/A - Upload/review/duplicate fix (front and back) | In Progress | — | Waiting on Code Review |
 | Alex | [SCRUM-43] Friendly Error Handling for Loading and Suggestions | Delivered | 100% | — |
 | Luiz | [SCRUM-47] Visual Restriction Layer and Access Request | Delivered | 100% | — |
+
+
+## Sprint 2
+
+### 📆 Week 1 (10/05) - Written Daily
+
+| Member | Card | Delivery Estimate | Blocker |
+|---|---|---|---|
+| Luiz | [SCRUM-67] Restructuring of the Actions Column in Document Listing | 10/05 (today) | None |
+| Alex | [SCRUM-70] Review Submission Endpoint with Pending Status | 10/07 | None |
+| Davi Soares | [SCRUM-65] Classification Model Implementation and Tag Extraction | 10/13/2026 | Pending: AI classification of the collection by group members |
+| Augusto | [SCRUM-54] Drafting and Registration of the Terms of Adherence (LGPD) | 10/09 | None |
+| João | [SCRUM-57] Personal Data Query, Edit and Deletion Request Endpoint | 10/07 | None |
+
+### 📆 Week 1 (10/07) - Written Daily
+
+| Member | Card | Delivery Estimate | Blocker |
+|---|---|---|---|
+| João | [SCRUM-58] Deleted Records Table | 10/09 | None |
+| Luiz | [SCRUM-66] Dynamic Navbar by Profile | 10/07 | None |
+| Alex | [SCRUM-71] Submission and Review Listing and Moderation Endpoint | 10/09 | None |
+| Davi Soares | [SCRUM-65] Classification Model Implementation and Tag Extraction | 10/13/2026 | Pending: working on the collection extraction script and starting the training algorithm |
+| Augusto | [SCRUM-54] Drafting and Registration of the Terms of Adherence (LGPD) | 10/09 | None |
  
