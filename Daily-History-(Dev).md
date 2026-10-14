@@ -144,4 +144,36 @@ Augusto already has his next card defined (SCRUM-15 — Document Details Screen 
 | Alex | [SCRUM-71] Submission and Review Listing and Moderation Endpoint | 10/09 | None |
 | Davi Soares | [SCRUM-65] Classification Model Implementation and Tag Extraction | 10/13/2026 | Pending: working on the collection extraction script and starting the training algorithm |
 | Augusto | [SCRUM-54] Drafting and Registration of the Terms of Adherence (LGPD) | 10/09 | None |
+
+
+### 📆 Week 1 (10/09) - Written Daily
+
+| Member | Card | Status | % Complete | Delivery Estimate | Blocker |
+|---|---|---|---|---|---|
+| Augusto | [SCRUM-54] Drafting and Registration of the Terms of Adherence Draft | In Progress | 100% | 10/09 | Waiting on Code Review |
+| João | [SCRUM-58] Deleted Records Table | In Progress | 100% | 10/09 | Available for Code Review |
+| Davi Soares | [SCRUM-65] Classification Model Implementation and Tag Extraction | In Progress | — | 10/13/2026 | Pending: building the collection extraction script and starting the training algorithm |
+| Luiz | [SCRUM-72] Logical Archiving of Documents by Area | In Progress | — | 10/10/2026 | None |
+| Alex | [SCRUM-73] Access Request Management Endpoint | In Progress | — | 10/10/2026 | None |
+
+### 📆 Week 2 (10/12) - Written Daily
+*(Written daily due to the holiday)*
+
+| Member | Card | Delivery Estimate | Blocker |
+|---|---|---|---|
+| Luiz | [SCRUM-81] Technical Review Evaluation and Decision Modal Component | 10/12/2026 | Waiting for the PR of card SCRUM-72 to be approved |
+| Alex | [SCRUM-56] Granular Consent Acceptance/Refusal Registration and Query Endpoint | 10/13/2026 | Waiting for the PR of card SCRUM-55 to be approved |
+| Augusto | [SCRUM-61] Data Subject Management / Profile Screen | 10/14/2026 | None |
+| Davi Soares | [SCRUM-65] Classification Model Implementation and Tag Extraction | 10/13/2026 | Pending: building the collection extraction script and starting the training algorithm |
+| João | No card for now (will pick one up tomorrow, 10/13) | — | Military service |
+
+### 📆 Week 2 (10/14) - Written Daily
+
+| Member | Card | Delivery Estimate | Blocker |
+|---|---|---|---|
+| João | [SCRUM-60] Traceability and Auditing | Today (10/14) | None |
+| Alex | [SCRUM-76] Search Endpoint with Tag and Content Indexing | Today (10/14) | None |
+| Luiz | [SCRUM-62] Terms Acceptance History Component in the Data Subject Area | Today (10/14) | None |
+| Davi Soares | [SCRUM-65] Classification Model Implementation and Tag Extraction | 10/13/2026 | Pending: finish merging all responses to train the model |
+| Augusto | [SCRUM-59] Authorship Anonymization in Documents by Deletion (LGPD) | 10/16/2026 | Fix the points raised by Isa and Luiz |
  
