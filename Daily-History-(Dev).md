@@ -188,4 +188,27 @@ Augusto already has his next card defined (SCRUM-15 — Document Details Screen 
 | Luiz | [SCRUM-75] Ingestion and Events Tracking Endpoint | In Progress | 10/17/2026 | Depends on SCRUM-65 (Davi) |
 | Davi Soares | [SCRUM-65] Classification Model Implementation and Tag Extraction | In Progress | 10/13/2026 (overdue) | Training the model with the collected data |
 | João | [SCRUM-60] Traceability and Auditing (Edit and Deletion Log) | Delivered | 10/15/2026 | None (not merged yet because he was reviewing Alex's comment) |
+
+### 📆 Week 3 (10/19) - In-Person Daily
+
+| Member | Card | Status | Delivery Estimate | Blocker |
+|---|---|---|---|---|
+| Augusto | [SCRUM-59] Authorship Anonymization in Documents by Deletion (LGPD) | In Code Review | In CR | Waiting on Code Review |
+| Augusto | [SCRUM-78] Consolidated Summary Display Component | Blocked | N/A (blocked) | UI is done, waiting for Bispo to decide the API contract |
+| Alex | [SCRUM-76] Search Endpoint with Tag and Content Indexing | Delivered | — | None |
+| Alex | [SCRUM-79] Search Results Interface with Snippet Highlighting | Delivered | — | None |
+| Davi Soares | [SCRUM-65] Classification Model Implementation and Tag Extraction | In Progress | 10/21/2026 | Had issues with the classification and asked Professor Mineda for guidance |
+| Luiz | [SCRUM-75] Ingestion and Events Tracking Endpoint | Delivered | — | None |
+| João | [SCRUM-77] LLM Integration for Search Synthesis and Reformulation | In Progress | 10/21/2026 | Depended on SCRUM-76 (now delivered, so no longer blocking) |
+
+### 📆 Week 3 (10/21) - Written Daily
+
+| Member | Card | Delivery Estimate | Blocker |
+|---|---|---|---|
+| Augusto | [SCRUM-78] Consolidated Summary Display Component | N/A (blocked) | UI is done, waiting for Bispo to decide the API contract |
+| Augusto | [SCRUM-82] Improvements to the Documents and Reviews Screen | Today (10/21) | Needs to write the PR description to send it to Code Review |
+| Luiz | [SCRUM-80] General System Diagram | Friday (10/23) | None |
+| Alex | [SCRUM-83] Document Selection and Deletion in Upload and New Review | Thursday (10/22) | None |
+| Davi Soares | [SCRUM-65] Classification Model Implementation and Tag Extraction | Today (10/21) | - |
+| João | Daily not submitted (as of 7:45 PM) | — | — |
  
