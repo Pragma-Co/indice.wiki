@@ -176,4 +176,16 @@ Augusto already has his next card defined (SCRUM-15 — Document Details Screen 
 | Luiz | [SCRUM-62] Terms Acceptance History Component in the Data Subject Area | Today (10/14) | None |
 | Davi Soares | [SCRUM-65] Classification Model Implementation and Tag Extraction | 10/13/2026 | Pending: finish merging all responses to train the model |
 | Augusto | [SCRUM-59] Authorship Anonymization in Documents by Deletion (LGPD) | 10/16/2026 | Fix the points raised by Isa and Luiz |
+
+
+### 📆 Week 2 (10/16) - Written Daily
+
+| Member | Card | Status | Delivery Estimate | Blocker |
+|---|---|---|---|---|
+| Augusto | [SCRUM-59] Authorship Anonymization in Documents by Deletion (LGPD) | In Progress | 10/16/2026 | Fix the points raised by Isa and Luiz |
+| Alex | [SCRUM-76] Search Endpoint with Tag and Content Indexing | In Progress | Waiting on Code Review | Needs CR for approval |
+| Alex | [SCRUM-79] Search Results Interface with Snippet Highlighting | In Progress | 10/18/2026 | Depends on SCRUM-76 |
+| Luiz | [SCRUM-75] Ingestion and Events Tracking Endpoint | In Progress | 10/17/2026 | Depends on SCRUM-65 (Davi) |
+| Davi Soares | [SCRUM-65] Classification Model Implementation and Tag Extraction | In Progress | 10/13/2026 (overdue) | Training the model with the collected data |
+| João | [SCRUM-60] Traceability and Auditing (Edit and Deletion Log) | Delivered | 10/15/2026 | None (not merged yet because he was reviewing Alex's comment) |
  
