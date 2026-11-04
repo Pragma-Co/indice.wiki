@@ -211,4 +211,22 @@ Augusto already has his next card defined (SCRUM-15 — Document Details Screen 
 | Alex | [SCRUM-83] Document Selection and Deletion in Upload and New Review | Thursday (10/22) | None |
 | Davi Soares | [SCRUM-65] Classification Model Implementation and Tag Extraction | Today (10/21) | - |
 | João | Daily not submitted (as of 7:45 PM) | — | — |
+
+## Sprint 3
+
+### 📆 Week 1 (11/02) - No Daily
+*(No daily held due to the holiday, All Souls' Day)*
+
+### 📆 Week 1 (11/04) - Written Daily
+
+| Member | Card | Delivery Estimate | Blocker |
+|---|---|---|---|
+| Luiz | [SCRUM-85] Recommended Documents Carousel on the Viewing Screen | Finished and merged | None |
+| Luiz | [SCRUM-84] Dynamic Document Grouping Endpoint by Theme/Project | Finished and merged | None |
+| Luiz | [SCRUM-88] Access Group Modeling and User Association | 11/06 | None |
+| Augusto | [SCRUM-87] "Favorite/Save" Button and Personal Library Screen | 11/06 | Code Review |
+| Augusto | [SCRUM-94] Access Request Component on the Viewing Screen | 11/06 | Code Review |
+| João | [SCRUM-86] Favorites Endpoint | Today (11/04) | Code Review |
+| Alex | [SCRUM-93] Access Requests Viewing and Listing on the Manager Dashboard | 11/05 | None |
+| Davi Soares | [SCRUM-103/104] Authentication and Login Screen | 11/06 | None |
  
