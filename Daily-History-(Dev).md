@@ -229,4 +229,55 @@ Augusto already has his next card defined (SCRUM-15 — Document Details Screen 
 | João | [SCRUM-86] Favorites Endpoint | Today (11/04) | Code Review |
 | Alex | [SCRUM-93] Access Requests Viewing and Listing on the Manager Dashboard | 11/05 | None |
 | Davi Soares | [SCRUM-103/104] Authentication and Login Screen | 11/06 | None |
+
+
+
+### 📆 Week 1 (06/11) - Written Daily
+
+| Member | Card | Delivery Estimate | Blocker |
+|---|---|---|---|
+| Augusto | [SCRUM-87] "Favorite/Save" Button and Personal Library Screen | Finished and merged | None |
+| Augusto | [SCRUM-94] Access Request Component on the Viewing Screen | Finished and merged | None |
+| Augusto | [SCRUM-97] Notification Center / Dropdown in Header | Starting 11/07 | Login environment setup; fixing bugs in the same branch |
+| Alex | [SCRUM-93] Access Requests Viewing and Listing on the Manager Dashboard | Finished, awaiting Code Review | None |
+| Alex | [SCRUM-91] Employee and Group Management Tab on the Manager Dashboard | 11/07 | Waiting for João to complete the backend |
+| Luiz | [SCRUM-88] Access Group Modeling and User Association | Finished | Pull Request validation requested |
+| Luiz | [SCRUM-89] Group-Based Access Control and Confidentiality Middleware | 11/08 | None |
+| João | [SCRUM-90] Access Groups Endpoints | 11/07 | None |
+| Davi Soares | Ollama Server Setup for Developers | Finished | None |
+| Davi Soares | [SCRUM-103/104] Authentication and Login Screen | Finished and merged | None |
+| Davi Soares | [SCRUM-95] Notifications | 11/12 | None |
+
+
+### 📆 Week 2 (09/11) - In-Person Daily
+
+| Member | Card | Delivery Estimate | Blocker |
+|---|---|---|---|
+| João | [SCRUM-100] Screenshot and Content Copy Protection | Open - further investigation needed | Unable to prevent screenshots; solution left open for further investigation and double-check |
+
+**Daily Discussion - Database Infrastructure and Backups**
+
+- Discussed the backup strategy and the possibility of providing a shared cloud database hosted on a VM, allowing all developers to use a common database and generate data for backup testing.
+- Davi proposed taking responsibility for the infrastructure during the final phase of the project, provided that changes to the main database logic are frozen once the team starts using the shared VM database.
+- Augusto will review whether additional database fields or tables are needed before migrating to the shared environment.
+- Based on the initial assessment, the Notifications feature appears to be the only one requiring new database fields or tables.
+- The team will double-check the database requirements before proceeding with the migration.
+
+
+### 📆 Week 2 (11/11) - Written Daily
+
+| Member | Card | Delivery Estimate | Blocker |
+|---|---|---|---|
+| Augusto | No card assigned | Will pick up a new card tonight | No API development since Monday |
+| João | [SCRUM-105] Manager Reviews Document Access Requests | 11/11 | Awaiting Code Review |
+| Alex | [SCRUM-91] Employee and Group Management Tab on the Manager Dashboard | 11/11 | Frontend fixes pending |
+| Davi Soares | [SCRUM-95] Notifications | Finished and delivered | None |
+| Luiz | [SCRUM-106] Conditional Permissions Persistence by Confidentiality Level on Upload | Pull Request expected on 11/11; deadline set for 11/14 | None |
+
+**Additional Updates**
+
+- Davi Soares will focus on infrastructure and backup implementation starting 11/11, as previously agreed.
+- Davi requested support from another team member to define and understand the business rules required for the backup process.
+- Luiz transferred [SCRUM-101] to Davi Soares, following Monday's meeting, since Davi will be responsible for handling the VM-related implementation.
+
  
