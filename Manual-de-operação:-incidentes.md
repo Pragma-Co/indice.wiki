@@ -1,80 +1,80 @@
-# Manual de operação: incidentes de dados pessoais e backups
+# Operations manual: personal data incidents and backups
 
-Atualizado em 20/11/2026. Para quem vai tratar um incidente no Índice sem ter experiência com programação. O que o sistema faz e por quê está em [plan.md](https://github.com/Pragma-Co/backend-indice/blob/develop/docs/incident-response/plan.md); o roteiro curto para apresentar o fluxo está em [demo.md](https://github.com/Pragma-Co/backend-indice/blob/develop/docs/incident-response/demo.md). Este manual é o passo a passo completo: cada etapa diz o que digitar, o que vai aparecer e o que fazer se der errado.
+Updated on 2026-11-20. Written for the person who will handle an incident in Índice without a programming background. What the system does and why is in [plan.md](https://github.com/Pragma-Co/backend-indice/blob/develop/docs/incident-response/plan.md); the short script for presenting the flow is in [demo.md](https://github.com/Pragma-Co/backend-indice/blob/develop/docs/incident-response/demo.md). This manual is the complete step by step: each stage says what to type, what will appear and what to do if it goes wrong.
 
-## Como funciona, em uma página
+## How it works, in one page
 
-Um incidente de dados pessoais é qualquer situação em que dados de pessoas (nome, e-mail, cargo, senha, histórico de acesso, conteúdo de documentos) vazaram, foram acessados por quem não devia ou se perderam. A LGPD exige que a empresa registre o que aconteceu, contenha o problema, avise a ANPD (Autoridade Nacional de Proteção de Dados) quando o caso for relevante e avise as pessoas afetadas.
+A personal data incident is any situation in which people's data (name, e-mail, job title, password, access history, document contents) leaked, was accessed by someone who should not have access or was lost. The LGPD (Brazil's General Data Protection Law) requires the company to record what happened, contain the problem, notify the ANPD (the national data protection authority) when the case is relevant and notify the affected people.
 
-O Índice guarda tudo isso em um registro próprio, que só administradores (perfil ADMIN) operam. Não existe tela para isso no site: o registro é operado por comandos digitados em um terminal, e consultado no painel administrativo do Django. Cada incidente passa por cinco etapas, sempre nesta ordem:
+Índice keeps all of that in a register of its own, operated only by administrators (role ADMIN). There is no screen for it on the site: the register is operated through commands typed in a terminal and consulted in the Django administration panel. Every incident goes through five stages, always in this order:
 
-| Etapa | Nome no sistema | O que acontece |
+| Stage | Name in the system | What happens |
 | --- | --- | --- |
-| 1. Registro | `REPORTED` | O administrador abre o incidente. O sistema gera a referência (`INC-2026-0001`) e calcula o prazo da ANPD: 3 dias úteis depois da detecção. |
-| 2. Contenção | `CONTAINMENT` | As medidas para parar o problema são registradas como ações. |
-| 3. Análise | `ANALYSIS` | A causa raiz é identificada e registrada. |
-| 4. Resolução | `RESOLVED` | As medidas foram concluídas. |
-| 5. Encerramento | `CLOSED` | Só é aceito com pelo menos uma ação registrada, as pessoas afetadas comunicadas e a ANPD comunicada quando exigido. Depois disso nada mais pode ser alterado. |
+| 1. Registration | `REPORTED` | The administrator opens the incident. The system generates the reference (`INC-2026-0001`) and computes the ANPD deadline: 3 business days after detection. |
+| 2. Containment | `CONTAINMENT` | The measures that stop the problem are recorded as actions. |
+| 3. Analysis | `ANALYSIS` | The root cause is identified and recorded. |
+| 4. Resolution | `RESOLVED` | The measures are complete. |
+| 5. Closure | `CLOSED` | Accepted only with at least one recorded action, the affected people notified and the ANPD notified when required. After that nothing else can be changed. |
 
-Duas voltas são permitidas: da análise para a contenção (a contenção não bastou) e da resolução para a análise (o problema voltou). Qualquer outro salto o sistema recusa.
+Two steps back are allowed: from analysis to containment (the containment was not enough) and from resolution to analysis (the problem came back). The system refuses any other jump.
 
-A comunicação às pessoas afetadas é feita pelo próprio sistema, por e-mail, para os usuários listados no incidente. A comunicação à ANPD é feita fora do sistema, no canal da própria ANPD, e o administrador registra a data. Toda consulta e toda alteração ficam na trilha de auditoria, que não pode ser editada nem apagada.
+The affected people are notified by the system itself, by e-mail, to the users listed in the incident. The ANPD is notified outside the system, through the authority's own channel, and the administrator records the date. Every read and every change goes to the audit trail, which cannot be edited or deleted.
 
-Em paralelo, o servidor gera cópias de segurança (snapshots) criptografadas dos dois bancos de dados: PostgreSQL a cada 4 horas, guardado por 7 dias; MongoDB uma vez por dia, guardado por 30 dias. A seção [Backups](#backups) explica como conferir e como abrir uma cópia.
+In parallel, the server produces encrypted backup copies (snapshots) of the two databases: PostgreSQL every 4 hours, kept for 7 days; MongoDB once a day, kept for 30 days. The [Backups](#backups) section explains how to check them and how to open a copy.
 
-## Antes de começar
+## Before you start
 
-Você vai precisar de:
+You will need:
 
-- **O Índice em funcionamento.** Na máquina onde ele está instalado, a pasta `backend` contém o arquivo `docker-compose.yml`. Se o sistema roda em um servidor, peça ao responsável pela infraestrutura o endereço de acesso e, para os comandos que começam com `docker compose`, acesso a esse servidor (ou peça que ele os execute).
-- **Um terminal.** No Linux e no macOS, o aplicativo Terminal. No Windows, o terminal do Ubuntu (WSL), que é o mesmo usado para instalar o sistema. Os comandos deste manual não funcionam no PowerShell nem no Prompt de Comando.
-- **Uma conta de administrador.** Seu e-mail e senha de login no Índice, com perfil ADMIN. Qualquer outro perfil recebe "sem permissão" em todas as operações deste manual. No ambiente de demonstração a administradora é `marina.duarte@akaer.local`, com a senha definida por quem carregou os dados de exemplo (`SEED_PASSWORD` no arquivo `.env`).
-- **O contato da infraestrutura.** Só ele tem a chave que abre os backups (`BACKUP_ENCRYPTION_KEY`), configurada no arquivo `.env` do servidor. Você não precisa dela para tratar um incidente, só para os backups.
+- **Índice up and running.** On the machine where it is installed, the `backend` folder contains the file `docker-compose.yml`. If the system runs on a server, ask the infrastructure teammate for the access address and, for the commands that start with `docker compose`, for access to that server (or ask them to run those commands).
+- **A terminal.** On Linux and macOS, the Terminal application. On Windows, the Ubuntu terminal (WSL), the same one used to install the system. The commands in this manual do not work in PowerShell or in the Command Prompt.
+- **An administrator account.** Your Índice e-mail and password, with the ADMIN role. Any other role gets "permission denied" in every operation of this manual. In the demonstration environment the administrator is `marina.duarte@akaer.local`, with the password set by whoever loaded the sample data (`SEED_PASSWORD` in the `.env` file).
+- **The infrastructure contact.** Only they hold the key that opens the backups (`BACKUP_ENCRYPTION_KEY`), configured in the server's `.env` file. You do not need it to handle an incident, only for the backups.
 
-Como ler os comandos: tudo o que está em caixa cinza é para copiar e colar no terminal, uma caixa por vez, e apertar Enter. O que estiver entre `<` e `>` você substitui pelo seu valor, sem os sinais. Os comandos devem ser digitados sempre na mesma janela do terminal: ao fechar a janela, a sessão acaba e é preciso entrar de novo (seção 1).
+How to read the commands: everything inside a grey box is meant to be copied, pasted into the terminal one box at a time, and followed by Enter. Whatever is between `<` and `>` you replace with your own value, without the signs. Type the commands always in the same terminal window: closing the window ends the session, and you need to sign in again (section 1).
 
-Confira que o sistema está de pé. Na pasta `backend` da máquina onde ele está instalado:
+Check that the system is up. In the `backend` folder of the machine where it is installed:
 
 ```bash
 docker compose ps
 ```
 
-Deve aparecer uma linha por serviço (`api6-django`, `api6-postgres`, `api6-mongodb`, `api6-mailpit`) com `Up` na coluna de status. Se não aparecer nada, ou aparecer `Exit`, inicie o sistema com `docker compose up -d` e espere um minuto. Se continuar fora, chame a infraestrutura.
+One line per service should appear (`api6-django`, `api6-postgres`, `api6-mongodb`, `api6-mailpit`) with `Up` in the status column. If nothing appears, or `Exit` appears, start the system with `docker compose up -d` and wait a minute. If it stays down, call the infrastructure teammate.
 
-Confira também pelo navegador: `http://127.0.0.1:8000/health/` (ou o endereço do servidor seguido de `/health/`) deve mostrar `"status": "ok"` com os dois bancos `"connected": true`.
+Check it in the browser as well: `http://127.0.0.1:8000/health/` (or the server address followed by `/health/`) must show `"status": "ok"` with both databases `"connected": true`.
 
-## 1. Entrar no sistema pelo terminal
+## 1. Sign in from the terminal
 
-O sistema exige, além do login, um código de segurança em toda operação que altera dados (o token CSRF). O bloco abaixo pede esse código, faz o login, lê o código novo que o login gera e cria o atalho `api`, que daqui em diante cuida disso sozinho. Troque o endereço se o sistema não estiver na sua máquina, e o e-mail e a senha pelos seus.
+Besides the login, the system requires a security code in every operation that changes data (the CSRF token). The block below asks for that code, signs in, reads the new code the login produces and creates the `api` shortcut, which from then on takes care of it by itself. Change the address if the system is not on your machine, and the e-mail and password to yours.
 
 ```bash
 BASE=http://127.0.0.1:8000
 curl -s -c cookies.txt "$BASE/auth/csrf"
 CSRF=$(grep csrftoken cookies.txt | awk '{print $7}')
 curl -s -b cookies.txt -c cookies.txt -H "X-CSRFToken: $CSRF" -H "Content-Type: application/json" \
-  -X POST "$BASE/auth/login" -d '{"email": "<seu e-mail>", "password": "<sua senha>"}'
+  -X POST "$BASE/auth/login" -d '{"email": "<your e-mail>", "password": "<your password>"}'
 CSRF=$(grep csrftoken cookies.txt | awk '{print $7}')
 api() { curl -s -b cookies.txt -c cookies.txt -H "X-CSRFToken: $CSRF" -H "Content-Type: application/json" "$@"; }
 ```
 
-O login responde com seus dados em uma linha longa que começa com `{"id":`. Confirme que deu certo:
+The login answers with your data in one long line that starts with `{"id":`. Confirm it worked:
 
 ```bash
 api "$BASE/users/me"
 ```
 
-Deve aparecer seu nome e `"role": "ADMIN"`.
+Your name and `"role": "ADMIN"` must appear.
 
-Se der errado:
+If it goes wrong:
 
-| O que apareceu | O que significa | O que fazer |
+| What appeared | What it means | What to do |
 | --- | --- | --- |
-| `{"error": "InvalidCredentials"}` | E-mail ou senha errados, ou conta desativada | Confira os dados e repita o bloco inteiro |
-| `{"error": "LegalAcceptanceRequired"}` | Sua conta ainda não aceitou o termo de tratamento de dados | Entre uma vez pelo site do Índice e aceite o termo na tela, ou use o bloco abaixo |
-| `{"error": "AuthenticationRequired"}` | A sessão não foi criada ou a janela foi fechada | Repita o bloco inteiro |
-| `Connection refused` ou nada aparece | O sistema não está de pé ou o endereço está errado | Veja "Antes de começar" |
+| `{"error": "InvalidCredentials"}` | Wrong e-mail or password, or a deactivated account | Check the data and repeat the whole block |
+| `{"error": "LegalAcceptanceRequired"}` | Your account has not accepted the data processing terms yet | Sign in once through the Índice site and accept the terms on screen, or use the block below |
+| `{"error": "AuthenticationRequired"}` | The session was not created or the window was closed | Repeat the whole block |
+| `Connection refused` or nothing appears | The system is down or the address is wrong | See "Before you start" |
 
-Para aceitar o termo pelo terminal (ele aceita todas as cláusulas da versão vigente, o mesmo que a tela faz):
+To accept the terms from the terminal (it accepts every clause of the current version, the same thing the screen does):
 
 ```bash
 api -X POST "$BASE/users/me/legal-acceptances" -d "$(api "$BASE/users/me/legal-pending" | python3 -c "
@@ -83,44 +83,44 @@ v = json.load(sys.stdin)['results'][0]['current_version']
 print(json.dumps({'version_id': v['id'], 'consents': [{'clause_id': c['id'], 'accepted': True} for c in v['clauses']]}))")"
 ```
 
-A sessão dura enquanto a janela do terminal estiver aberta. Para sair: `api -X POST "$BASE/auth/logout"` e apague o arquivo `cookies.txt`, que guarda a sessão (`rm cookies.txt`).
+The session lasts while the terminal window is open. To sign out: `api -X POST "$BASE/auth/logout"`, then delete the file `cookies.txt`, which holds the session (`rm cookies.txt`).
 
-## 2. Registrar o incidente
+## 2. Register the incident
 
-Antes de digitar, reúna as informações. A tabela diz o que o sistema pede, em que campo e quais valores aceita.
+Gather the information before typing. The table says what the system asks for, in which field, and which values it accepts.
 
-| O que informar | Campo | Valores aceitos |
+| What to inform | Field | Accepted values |
 | --- | --- | --- |
-| Um título curto | `title` | Texto livre, até 200 caracteres |
-| O que aconteceu, com detalhes (uso interno, nunca enviado aos afetados) | `description` | Texto livre |
-| Tipo do incidente | `incident_type` | `UNAUTHORIZED_ACCESS` acesso não autorizado · `IMPROPER_DISCLOSURE` divulgação indevida · `DATA_LOSS` perda ou destruição de dados · `CREDENTIAL_EXPOSURE` exposição de senhas ou credenciais · `MISDIRECTED_DELIVERY` envio ao destinatário errado · `MALICIOUS_SOFTWARE` software malicioso · `OTHER` outro |
-| Gravidade | `severity` | `LOW` · `MEDIUM` · `HIGH` · `CRITICAL`. De `MEDIUM` para cima o sistema já marca a ANPD como obrigatória |
-| Quando aconteceu | `occurred_at` | Data e hora no formato `2026-11-16T14:00:00-03:00` (ano-mês-dia, a letra T, hora:minuto:segundo e o fuso de Brasília, `-03:00`). Não pode estar no futuro |
-| Quando foi percebido | `detected_at` | Mesmo formato. Não pode ser antes de `occurred_at`. Se omitir, vale o momento do registro |
-| Quais dados pessoais estão envolvidos | `affected_data_categories` | Lista com um ou mais de: `IDENTIFICATION` nome e e-mail · `CREDENTIALS` senhas · `PROFESSIONAL` cargo e área · `ACCESS_HISTORY` histórico de acesso e auditoria · `DOCUMENT_CONTENT` conteúdo de documentos técnicos · `OTHER` |
-| Quantas pessoas foram afetadas | `affected_subjects_count` | Número inteiro. Opcional |
-| Quem foi afetado (usuários do Índice) | `affected_user_ids` | Lista de números de usuário. São essas pessoas que receberão o e-mail da seção 6 |
-| Quais documentos foram envolvidos | `affected_document_ids` | Lista de números de documento. Opcional |
-| Quem vai conduzir o tratamento | `assigned_to_id` | Número de um usuário administrador. Opcional; pode ser definido depois |
+| A short title | `title` | Free text, up to 200 characters |
+| What happened, in detail (internal use, never sent to the affected people) | `description` | Free text |
+| Incident type | `incident_type` | `UNAUTHORIZED_ACCESS` · `IMPROPER_DISCLOSURE` · `DATA_LOSS` (loss or destruction of data) · `CREDENTIAL_EXPOSURE` (passwords or credentials exposed) · `MISDIRECTED_DELIVERY` (sent to the wrong recipient) · `MALICIOUS_SOFTWARE` · `OTHER` |
+| Severity | `severity` | `LOW` · `MEDIUM` · `HIGH` · `CRITICAL`. From `MEDIUM` up the system already marks the ANPD notification as required |
+| When it happened | `occurred_at` | Date and time in the format `2026-11-16T14:00:00-03:00` (year-month-day, the letter T, hour:minute:second and the Brasília offset, `-03:00`). Cannot be in the future |
+| When it was noticed | `detected_at` | Same format. Cannot be earlier than `occurred_at`. If omitted, the moment of registration is used |
+| Which personal data are involved | `affected_data_categories` | List with one or more of: `IDENTIFICATION` (name and e-mail) · `CREDENTIALS` (passwords) · `PROFESSIONAL` (job title and area) · `ACCESS_HISTORY` (access history and audit trail) · `DOCUMENT_CONTENT` (contents of technical documents) · `OTHER` |
+| How many people were affected | `affected_subjects_count` | Whole number. Optional |
+| Who was affected (Índice users) | `affected_user_ids` | List of user numbers. These are the people who will receive the e-mail of section 6 |
+| Which documents were involved | `affected_document_ids` | List of document numbers. Optional |
+| Who will lead the handling | `assigned_to_id` | Number of an administrator user. Optional; can be set later |
 
-Para descobrir o número de um usuário, liste todos os usuários ativos (número, nome, e-mail):
+To find a user's number, list every active user (number, name, e-mail):
 
 ```bash
 api "$BASE/users" | python3 -c "import sys, json; [print(u['id'], u['name'], u['email']) for u in json.load(sys.stdin)]"
 ```
 
-O número de um documento é o que aparece no endereço da página dele no site (`/documents/57` é o documento 57). Também dá para procurar pelo terminal, trocando a palavra da busca:
+A document's number is the one in the address of its page on the site (`/documents/57` is document 57). You can also search from the terminal, changing the search word:
 
 ```bash
-api "$BASE/documents?q=<palavra do título>" | python3 -c "import sys, json; [print(d['id'], d['code'], d['title']) for d in json.load(sys.stdin)['results']]"
+api "$BASE/documents?q=<word from the title>" | python3 -c "import sys, json; [print(d['id'], d['code'], d['title']) for d in json.load(sys.stdin)['results']]"
 ```
 
-Agora o registro. Edite os valores antes de colar; mantenha as aspas e as vírgulas como estão.
+Now the registration. Edit the values before pasting; keep the quotes and commas as they are.
 
 ```bash
 api -X POST "$BASE/security/incidents" -d '{
-  "title": "Planilha enviada ao fornecedor errado",
-  "description": "Planilha com nome, e-mail e cargo de 12 colaboradores anexada ao e-mail errado",
+  "title": "Spreadsheet sent to the wrong supplier",
+  "description": "Spreadsheet with the name, e-mail and job title of 12 employees attached to the wrong e-mail",
   "incident_type": "MISDIRECTED_DELIVERY",
   "severity": "HIGH",
   "occurred_at": "2026-11-16T14:00:00-03:00",
@@ -132,129 +132,129 @@ api -X POST "$BASE/security/incidents" -d '{
 }'
 ```
 
-O que você vai ver: uma resposta longa com o incidente completo. Localize nela:
+What you will see: a long answer with the complete incident. Find in it:
 
-- `"id": 1`: o número do incidente. **Anote: ele entra em todos os comandos seguintes** (neste manual, `<N>`).
-- `"reference": "INC-2026-0001"`: a referência para citar em e-mails e relatórios.
-- `"status": "REPORTED"`: etapa 1.
-- `"authority_notification": {"required": true, "due_at": "2026-11-20T..."}`: se a ANPD precisa ser comunicada e até quando (3 dias úteis depois de `detected_at`).
+- `"id": 1`: the incident number. **Write it down: it goes into every following command** (in this manual, `<N>`).
+- `"reference": "INC-2026-0001"`: the reference to quote in e-mails and reports.
+- `"status": "REPORTED"`: stage 1.
+- `"authority_notification": {"required": true, "due_at": "2026-11-20T..."}`: whether the ANPD must be notified and until when (3 business days after `detected_at`).
 
-Se der errado: uma resposta que começa com `{"errors":` lista os campos com problema e um código. `required` falta o campo; `invalid` o valor está no formato errado (confira datas e listas); `invalid_choice` o valor não está entre os aceitos (confira maiúsculas); `in_the_future` a data está no futuro; `before_occurrence` a detecção é anterior à ocorrência; `not_found` um número de usuário ou documento não existe; `not_security_officer` o `assigned_to_id` não é administrador. `{"error": "InvalidJSON"}` significa aspas ou vírgulas faltando no bloco: copie de novo e edite com cuidado.
+If it goes wrong: an answer that starts with `{"errors":` lists the fields with problems and a code. `required` the field is missing; `invalid` the value is in the wrong format (check dates and lists); `invalid_choice` the value is not among the accepted ones (check upper case); `in_the_future` the date is in the future; `before_occurrence` the detection is earlier than the occurrence; `not_found` a user or document number does not exist; `not_security_officer` the `assigned_to_id` is not an administrator. `{"error": "InvalidJSON"}` means missing quotes or commas in the block: copy it again and edit carefully.
 
-## 3. Registrar as medidas tomadas
+## 3. Record the measures taken
 
-Cada medida vira uma ação no incidente, com tipo, descrição, quem fez e quando. Registre as medidas conforme forem acontecendo; o encerramento exige pelo menos uma.
+Each measure becomes an action on the incident, with type, description, who did it and when. Record the measures as they happen; closure requires at least one.
 
-| Tipo | Quando usar |
+| Type | When to use |
 | --- | --- |
-| `CONTAINMENT` | Parar o problema: revogar um acesso, pedir a exclusão do e-mail enviado por engano, bloquear uma conta |
-| `ERADICATION` | Eliminar a causa: corrigir a configuração, remover o software malicioso |
-| `RECOVERY` | Voltar ao normal: restaurar dados, reativar o serviço |
-| `COMMUNICATION` | Avisos feitos fora do sistema: reunião com a diretoria, nota ao cliente |
-| `OTHER` | Qualquer outra |
+| `CONTAINMENT` | Stop the problem: revoke an access, ask for the deletion of the e-mail sent by mistake, block an account |
+| `ERADICATION` | Remove the cause: fix the configuration, remove the malicious software |
+| `RECOVERY` | Back to normal: restore data, bring the service back |
+| `COMMUNICATION` | Notices given outside the system: meeting with the board, note to the client |
+| `OTHER` | Anything else |
 
 ```bash
-api -X POST "$BASE/security/incidents/<N>/actions" -d '{"kind": "CONTAINMENT", "description": "Pedido de exclusão do e-mail ao fornecedor, confirmado por telefone"}'
+api -X POST "$BASE/security/incidents/<N>/actions" -d '{"kind": "CONTAINMENT", "description": "Asked the supplier to delete the e-mail, confirmed by phone"}'
 ```
 
-Se omitir `performed_at`, vale o momento do registro; para registrar uma medida feita antes, acrescente `"performed_at": "2026-11-17T10:15:00-03:00"`. Se outra pessoa executou, acrescente `"performed_by_id": <número do usuário>`; sem isso, fica registrado você.
+If you omit `performed_at`, the moment of recording is used; to record a measure taken earlier, add `"performed_at": "2026-11-17T10:15:00-03:00"`. If someone else carried it out, add `"performed_by_id": <user number>`; without it, you are recorded.
 
-O que você vai ver: a ação criada, com `"id"`, `"kind"`, `"performed_by"` e `"recorded_by"`. Se aparecer `{"error": "IncidentClosed"}`, o incidente já foi encerrado e não aceita mais nada.
+What you will see: the created action, with `"id"`, `"kind"`, `"performed_by"` and `"recorded_by"`. If `{"error": "IncidentClosed"}` appears, the incident has already been closed and accepts nothing else.
 
-## 4. Avançar de etapa
+## 4. Move to the next stage
 
-A mudança de etapa é registrada com uma observação opcional. O caminho é `REPORTED` → `CONTAINMENT` → `ANALYSIS` → `RESOLVED` → `CLOSED`; um incidente simples pode ir de `REPORTED` direto para `ANALYSIS`.
+A stage change is recorded with an optional note. The path is `REPORTED` → `CONTAINMENT` → `ANALYSIS` → `RESOLVED` → `CLOSED`; a simple incident may go from `REPORTED` straight to `ANALYSIS`.
 
 ```bash
-api -X POST "$BASE/security/incidents/<N>/status" -d '{"status": "CONTAINMENT", "note": "Fornecedor confirmou a exclusão"}'
+api -X POST "$BASE/security/incidents/<N>/status" -d '{"status": "CONTAINMENT", "note": "Supplier confirmed the deletion"}'
 api -X POST "$BASE/security/incidents/<N>/status" -d '{"status": "ANALYSIS"}'
 ```
 
-Na análise, registre a causa raiz no incidente (e, se quiser, quem conduz o tratamento, a gravidade revista ou a obrigação de comunicar a ANPD):
+During the analysis, record the root cause on the incident (and, if you want, who leads the handling, the revised severity or the obligation to notify the ANPD):
 
 ```bash
-api -X PATCH "$BASE/security/incidents/<N>" -d '{"root_cause": "Autocompletar do cliente de e-mail", "assigned_to_id": 1}'
+api -X PATCH "$BASE/security/incidents/<N>" -d '{"root_cause": "Autocomplete of the e-mail client", "assigned_to_id": 1}'
 ```
 
-Os campos que podem ser alterados assim são `severity`, `root_cause`, `assigned_to_id` (`null` para tirar o responsável), `affected_subjects_count`, `affected_data_categories` e `authority_notification_required`. Mudar a gravidade ou a obrigação recalcula o prazo da ANPD. Título, descrição, datas e listas de afetados não mudam depois do registro; se algo foi registrado errado, anote a correção em uma ação do tipo `OTHER`.
+The fields that can be changed this way are `severity`, `root_cause`, `assigned_to_id` (`null` removes the person in charge), `affected_subjects_count`, `affected_data_categories` and `authority_notification_required`. Changing the severity or the obligation recomputes the ANPD deadline. Title, description, dates and the lists of affected users and documents do not change after registration; if something was recorded wrong, note the correction in an action of type `OTHER`.
 
-Quando as medidas estiverem concluídas:
+When the measures are complete:
 
 ```bash
 api -X POST "$BASE/security/incidents/<N>/status" -d '{"status": "RESOLVED"}'
 ```
 
-O que você vai ver: o incidente completo com o novo `"status"` e, em `"status_changes"`, o histórico de etapas com autor e data. Se aparecer `{"error": "InvalidStatusTransition", "status": "REPORTED"}`, o salto pedido não é permitido a partir da etapa atual (que vem em `status`); siga a ordem. Voltar é permitido só de `ANALYSIS` para `CONTAINMENT` e de `RESOLVED` para `ANALYSIS`.
+What you will see: the complete incident with the new `"status"` and, in `"status_changes"`, the stage history with author and date. If `{"error": "InvalidStatusTransition", "status": "REPORTED"}` appears, the requested jump is not allowed from the current stage (which comes in `status`); follow the order. Going back is allowed only from `ANALYSIS` to `CONTAINMENT` and from `RESOLVED` to `ANALYSIS`.
 
-## 5. Tentar encerrar antes da hora (para entender o bloqueio)
+## 5. Try to close too early (to understand the block)
 
 ```bash
 api -X POST "$BASE/security/incidents/<N>/status" -d '{"status": "CLOSED"}'
 ```
 
-Enquanto faltar algo, a resposta é `{"error": "IncidentClosureBlocked", "reasons": [...]}`. Cada motivo diz o que falta:
+While something is missing, the answer is `{"error": "IncidentClosureBlocked", "reasons": [...]}`. Each reason says what is missing:
 
-| Motivo | O que falta | Onde resolver |
+| Reason | What is missing | Where to fix it |
 | --- | --- | --- |
-| `no_actions_recorded` | Nenhuma ação registrada | Seção 3 |
-| `data_subjects_not_notified` | As pessoas afetadas ainda não foram comunicadas | Seção 6 |
-| `authority_not_notified` | A ANPD é obrigatória e ainda não foi registrada | Seção 7 |
+| `no_actions_recorded` | No action recorded | Section 3 |
+| `data_subjects_not_notified` | The affected people have not been notified yet | Section 6 |
+| `authority_not_notified` | The ANPD is required and has not been recorded yet | Section 7 |
 
-## 6. Comunicar as pessoas afetadas por e-mail
+## 6. Notify the affected people by e-mail
 
-O sistema envia um e-mail oficial para cada usuário listado em `affected_user_ids`. Antes de enviar, veja quem vai receber e leia a mensagem exata:
+The system sends an official e-mail to every user listed in `affected_user_ids`. Before sending, see who will receive it and read the exact message:
 
 ```bash
 api "$BASE/security/incidents/<N>/subject-notifications"
 ```
 
-O que você vai ver: `"recipients"` com uma linha por pessoa (nome e `"status": "PENDING"`) e `"preview"` com o assunto e o texto completo do e-mail. O texto traz o que aconteceu (título, tipo, datas), quais categorias de dados podem ter sido afetadas, as ações já registradas, se a ANPD foi ou será comunicada, orientações por tipo de dado (trocar a senha quando há `CREDENTIALS`, atenção a golpes quando há `IDENTIFICATION`) e o e-mail do encarregado de dados para dúvidas. A descrição interna e a causa raiz nunca saem. A lista de afetados não muda depois do registro: quem ficou de fora é comunicado por fora (final desta seção). Se faltar uma ação na mensagem, registre-a (seção 3) e peça a prévia de novo.
+What you will see: `"recipients"` with one line per person (name and `"status": "PENDING"`) and `"preview"` with the subject and the full text of the e-mail. The text carries what happened (title, type, dates), which categories of data may have been affected, the actions already recorded, whether the ANPD was or will be notified, guidance per kind of data (change the password when `CREDENTIALS` is involved, watch out for scams when `IDENTIFICATION` is) and the e-mail of the data protection officer for questions. The internal description and the root cause never leave. The list of affected users does not change after registration: whoever was left out is notified outside the system (end of this section). If an action is missing from the message, record it (section 3) and ask for the preview again.
 
-Satisfeito com a prévia, envie:
+Happy with the preview, send it:
 
 ```bash
 api -X POST "$BASE/security/incidents/<N>/subject-notifications"
 ```
 
-O que você vai ver: `"result": {"sent": 2, "failed": 0, "skipped": 0}`, cada destinatário com `"status": "SENT"` e `"sent_at"`, e o incidente com `"subjects_notified_at"` preenchido. Isso libera o encerramento. Enviar de novo não repete e-mail para quem já recebeu (`skipped`).
+What you will see: `"result": {"sent": 2, "failed": 0, "skipped": 0}`, every recipient with `"status": "SENT"` and `"sent_at"`, and the incident with `"subjects_notified_at"` filled in. This unblocks the closure. Sending again does not repeat the e-mail to anyone who already received it (`skipped`).
 
-Em ambiente de demonstração, os e-mails não saem de verdade: ficam no Mailpit, uma caixa de entrada de teste em `http://127.0.0.1:8025`. Abra-a no navegador para ver a mensagem como o destinatário veria. Em produção, o e-mail sai pelo serviço de e-mail do cliente configurado pela infraestrutura.
+In the demonstration environment the e-mails do not really go out: they land in Mailpit, a test inbox at `http://127.0.0.1:8025`. Open it in the browser to see the message as the recipient would. In production the e-mail goes out through the client's mail service, configured by the infrastructure teammate.
 
-Se der errado: um destinatário com `"status": "FAILED"` e `"last_error"` não recebeu (endereço inválido, servidor de e-mail fora). Nada é perdido: repita o `POST`, que reenvia só para quem falhou, até três tentativas por pessoa. Se a infraestrutura agendou a rotina `send_incident_notifications` no servidor (linha pronta no README, a cada 30 minutos), ela também reenvia sozinha. Depois de três falhas a pessoa aparece em `"summary"` como `exhausted`: corrija o endereço com a infraestrutura ou comunique-a por fora. `{"error": "NoAffectedUsers"}` significa que o incidente não lista nenhum usuário ativo.
+If it goes wrong: a recipient with `"status": "FAILED"` and `"last_error"` did not receive it (invalid address, mail server down). Nothing is lost: repeat the `POST`, which resends only to those who failed, up to three attempts per person. If the infrastructure teammate scheduled the `send_incident_notifications` routine on the server (ready-made line in the README, every 30 minutes), it also resends on its own. After three failures the person appears in `"summary"` as `exhausted`: fix the address with the infrastructure teammate or notify the person outside the system. `{"error": "NoAffectedUsers"}` means the incident lists no active user.
 
-Se a comunicação foi feita fora do sistema (carta, reunião, e-mail manual), registre a data para liberar o encerramento:
+If the notification was done outside the system (letter, meeting, manual e-mail), record the date to unblock the closure:
 
 ```bash
 api -X POST "$BASE/security/incidents/<N>/notifications" -d '{"recipient": "DATA_SUBJECTS", "notified_at": "2026-11-18T16:00:00-03:00"}'
 ```
 
-## 7. Comunicar a ANPD
+## 7. Notify the ANPD
 
-A comunicação à ANPD é feita fora do Índice, pelo formulário da própria autoridade, pelo encarregado de dados da empresa. O prazo é de 3 dias úteis a partir da detecção; o incidente mostra a data limite em `authority_notification.due_at`. Feita a comunicação, registre-a (sem `notified_at`, vale o momento do comando):
+The ANPD is notified outside Índice, through the authority's own form, by the company's data protection officer. The deadline is 3 business days from detection; the incident shows the due date in `authority_notification.due_at`. Once notified, record it (without `notified_at`, the moment of the command is used):
 
 ```bash
 api -X POST "$BASE/security/incidents/<N>/notifications" -d '{"recipient": "AUTHORITY"}'
 ```
 
-O que você vai ver: `"authority_notification"` com `"notified_at"` preenchido e `"overdue": false`. Para ver os incidentes que estouraram o prazo sem registro:
+What you will see: `"authority_notification"` with `"notified_at"` filled in and `"overdue": false`. To see the incidents past the deadline without a record:
 
 ```bash
 api "$BASE/security/incidents?overdue=true"
 ```
 
-Se a gravidade era `LOW` e a ANPD não é obrigatória, pule esta seção. Se a avaliação mudar, ligue a obrigação com `api -X PATCH "$BASE/security/incidents/<N>" -d '{"authority_notification_required": true}'`.
+If the severity was `LOW` and the ANPD is not required, skip this section. If the assessment changes, turn the obligation on with `api -X PATCH "$BASE/security/incidents/<N>" -d '{"authority_notification_required": true}'`.
 
-## 8. Encerrar
+## 8. Close
 
 ```bash
 api -X POST "$BASE/security/incidents/<N>/status" -d '{"status": "CLOSED"}'
 ```
 
-O que você vai ver: o incidente com `"status": "CLOSED"` e `"closed_at"`. A partir daí ele fica congelado: qualquer tentativa de registrar ação, mudar etapa ou alterar campos responde `{"error": "IncidentClosed"}`. O histórico completo continua disponível para consulta (seção 9).
+What you will see: the incident with `"status": "CLOSED"` and `"closed_at"`. From then on it is frozen: any attempt to record an action, change the stage or alter fields answers `{"error": "IncidentClosed"}`. The complete history stays available for consultation (section 9).
 
-## 9. Consultar
+## 9. Look things up
 
-Lista dos incidentes, do mais recente para o mais antigo. Os filtros são opcionais e podem ser combinados com `&`:
+List of incidents, newest first. The filters are optional and can be combined with `&`:
 
 ```bash
 api "$BASE/security/incidents"
@@ -263,30 +263,30 @@ api "$BASE/security/incidents?severity=HIGH&type=MISDIRECTED_DELIVERY"
 api "$BASE/security/incidents?overdue=true"
 ```
 
-Detalhe de um incidente, com descrição, causa raiz, afetados, ações e histórico de etapas:
+Detail of one incident, with description, root cause, affected users and documents, actions and stage history:
 
 ```bash
 api "$BASE/security/incidents/<N>"
 ```
 
-Para ler as respostas com mais conforto, acrescente ` | python3 -m json.tool` ao final de qualquer comando `api`: o texto sai organizado em linhas.
+To read the answers more comfortably, add ` | python3 -m json.tool` at the end of any `api` command: the text comes out organized in lines.
 
-Pelo navegador: o painel administrativo em `http://127.0.0.1:8000/admin/` (mesmo e-mail e senha) mostra, em modo somente leitura, "Data incidents" com ações e histórico, "Backup runs" com os snapshots e "Audit log" com a trilha completa (`INCIDENT_REGISTERED`, `INCIDENT_STATUS_CHANGED`, `INCIDENT_SUBJECTS_NOTIFIED`...). Toda consulta pelo terminal também entra na trilha.
+In the browser: the administration panel at `http://127.0.0.1:8000/admin/` (same e-mail and password) shows, read-only, "Data incidents" with actions and history, "Backup runs" with the snapshots and "Audit log" with the complete trail (`INCIDENT_REGISTERED`, `INCIDENT_STATUS_CHANGED`, `INCIDENT_SUBJECTS_NOTIFIED`...). Every read from the terminal also enters the trail.
 
 ## Backups
 
-Os snapshots são gerados automaticamente por um agendamento (cron) no servidor, configurado pela infraestrutura. Cada execução fica registrada com status, arquivo, tamanho, assinatura SHA-256 e quantidade de registros. Os arquivos são criptografados: sem a chave `BACKUP_ENCRYPTION_KEY`, que fica no `.env` do servidor e no gerenciador de senhas da equipe, eles são ilegíveis.
+The snapshots are produced automatically by a schedule (cron) on the server, set up by the infrastructure teammate. Every run is recorded with status, file, size, SHA-256 fingerprint and number of records. The files are encrypted: without the `BACKUP_ENCRYPTION_KEY`, which lives in the server's `.env` and in the team password manager, they are unreadable.
 
-Conferir se os backups estão sendo feitos (pelo terminal, com a sessão da seção 1, ou em "Backup runs" no painel administrativo):
+Check that the backups are being made (from the terminal, with the session of section 1, or in "Backup runs" in the administration panel):
 
 ```bash
 api "$BASE/security/backups"
 api "$BASE/security/backups?target=postgres"
 ```
 
-O que você vai ver: uma lista com `"target"` (`POSTGRES` ou `MONGODB`), `"status"` (`SUCCEEDED` ou `FAILED`), `"started_at"`, `"file_name"`, `"size_bytes"`, `"record_count"` e, quando falhou, `"error"` com o nome do problema. Se o último PostgreSQL tem mais de 4 horas ou o último MongoDB mais de 24 horas, o agendamento parou: avise a infraestrutura.
+What you will see: a list with `"target"` (`POSTGRES` or `MONGODB`), `"status"` (`SUCCEEDED` or `FAILED`), `"started_at"`, `"file_name"`, `"size_bytes"`, `"record_count"` and, when it failed, `"error"` with the name of the problem. If the latest PostgreSQL run is more than 4 hours old or the latest MongoDB run more than 24 hours old, the schedule stopped: tell the infrastructure teammate.
 
-Gerar um snapshot agora (na máquina do sistema, pasta `backend`):
+Produce a snapshot now (on the system's machine, `backend` folder):
 
 ```bash
 docker compose exec api python manage.py backup_snapshot
@@ -294,89 +294,89 @@ docker compose exec api python manage.py backup_snapshot --target postgres
 docker compose exec api python manage.py backup_snapshot --target mongodb
 ```
 
-O que você vai ver: uma linha por banco, `POSTGRES: SUCCEEDED <arquivo>` e `MONGODB: SUCCEEDED <arquivo>`. Os arquivos ficam em `backups/postgres/` e `backups/mongodb/`, com nomes como `postgres-20261117T153325Z-7.json.gz.enc` (data e hora em UTC e o número da execução). Os mais antigos são apagados automaticamente: ficam 42 arquivos do PostgreSQL (7 dias) e 30 do MongoDB (30 dias).
+What you will see: one line per database, `POSTGRES: SUCCEEDED <file>` and `MONGODB: SUCCEEDED <file>`. The files are stored in `backups/postgres/` and `backups/mongodb/`, with names like `postgres-20261117T153325Z-7.json.gz.enc` (date and time in UTC and the run number). The oldest ones are deleted automatically: 42 PostgreSQL files are kept (7 days) and 30 MongoDB files (30 days).
 
-Se der errado: `POSTGRES: FAILED BackupConfigurationError` significa que a chave não está configurada ou não tem 64 caracteres hexadecimais; a infraestrutura precisa corrigir o `.env` e reiniciar a api. Até lá o comando aceita a chave na própria linha: `docker compose exec -e BACKUP_ENCRYPTION_KEY=<chave> api python manage.py backup_snapshot`.
+If it goes wrong: `POSTGRES: FAILED BackupConfigurationError` means the key is not configured or does not have 64 hexadecimal characters; the infrastructure teammate must fix the `.env` and restart the api. Until then the command accepts the key on the line itself: `docker compose exec -e BACKUP_ENCRYPTION_KEY=<key> api python manage.py backup_snapshot`.
 
-Abrir um snapshot (só quando for necessário ler o conteúdo, por exemplo antes de uma restauração):
+Open a snapshot (only when its contents must be read, for example before a restore):
 
 ```bash
-docker compose exec api python manage.py backup_decrypt backups/postgres/<arquivo>.json.gz.enc
+docker compose exec api python manage.py backup_decrypt backups/postgres/<file>.json.gz.enc
 ```
 
-O que você vai ver: `Decrypted to backups/postgres/<arquivo>.json`, um arquivo em texto legível ao lado do original. **Ele contém dados pessoais sem proteção: apague-o assim que terminar** (`rm backups/postgres/<arquivo>.json`). Com a chave errada o comando falha com `Could not decrypt the snapshot: InvalidTag`; um arquivo de antes de uma troca de chave abre passando a chave antiga: `docker compose exec -e BACKUP_ENCRYPTION_KEY=<chave anterior> api python manage.py backup_decrypt ...`.
+What you will see: `Decrypted to backups/postgres/<file>.json`, a readable text file next to the original. **It contains unprotected personal data: delete it as soon as you finish** (`rm backups/postgres/<file>.json`). With the wrong key the command fails with `Could not decrypt the snapshot: InvalidTag`; a file from before a key rotation opens by passing the previous key: `docker compose exec -e BACKUP_ENCRYPTION_KEY=<previous key> api python manage.py backup_decrypt ...`.
 
-## Restaurar um backup
+## Restore a backup
 
-Restauração é um procedimento raro, feito junto com a infraestrutura, de preferência ensaiado antes em um ambiente de teste. A ordem importa por causa da LGPD: um snapshot antigo ainda contém, com nome e e-mail, as pessoas que pediram exclusão da conta depois dele. O passo 3 as remove de novo e é obrigatório.
+A restore is a rare procedure, done together with the infrastructure teammate, preferably rehearsed first in a test environment. The order matters because of the LGPD: an old snapshot still contains, with name and e-mail, the people who asked for their account to be deleted after it was taken. Step 3 removes them again and is mandatory.
 
-1. Descriptografe o snapshot escolhido (seção anterior).
-2. Carregue os dados. PostgreSQL, em um banco vazio e já migrado:
+1. Decrypt the chosen snapshot (previous section).
+2. Load the data. PostgreSQL, into an empty, already migrated database:
 
    ```bash
    docker compose exec api python manage.py migrate
-   docker compose exec api python manage.py loaddata backups/postgres/<arquivo>.json
+   docker compose exec api python manage.py loaddata backups/postgres/<file>.json
    ```
 
-   MongoDB: um `mongoimport` por coleção do arquivo descriptografado, feito pela infraestrutura.
-3. Reaplique as exclusões, apontando o snapshot **mais recente** do PostgreSQL, que traz o registro de exclusões atualizado:
+   MongoDB: one `mongoimport` per collection of the decrypted file, done by the infrastructure teammate.
+3. Re-apply the erasures, pointing at the **most recent** PostgreSQL snapshot, which carries the up-to-date erasure register:
 
    ```bash
-   docker compose exec api python manage.py reapply_user_erasures --from-snapshot backups/postgres/<arquivo mais recente>.json.gz.enc
+   docker compose exec api python manage.py reapply_user_erasures --from-snapshot backups/postgres/<most recent file>.json.gz.enc
    ```
 
-   O que você vai ver: `Register entries merged from the snapshot: <quantidade>` e `Anonymized <a>, deleted <b>, failed <c>.` Cada pessoa anonimizada ou apagada de novo ganha uma entrada `USER_ERASURE_REAPPLIED` na trilha de auditoria. Se `failed` for maior que zero, o comando termina com erro listando os usuários que não puderam ser tratados porque não há outro gestor para receber o trabalho deles: resolva com um administrador e repita o comando.
-4. Apague o arquivo `.json` descriptografado.
+   What you will see: `Register entries merged from the snapshot: <count>` and `Anonymized <a>, deleted <b>, failed <c>.` Every person anonymized or deleted again gets a `USER_ERASURE_REAPPLIED` entry in the audit trail. If `failed` is greater than zero, the command ends with an error listing the users that could not be handled because there is no other manager to take over their work: resolve it with an administrator and run the command again.
+4. Delete the decrypted `.json` file.
 
-## Problemas comuns
+## Common problems
 
-| O que apareceu | O que significa | O que fazer |
+| What appeared | What it means | What to do |
 | --- | --- | --- |
-| `{"error": "AuthenticationRequired"}` | Sem sessão: a janela foi fechada, o login falhou ou o atalho `api` não existe nesta janela | Repita a seção 1 |
-| `{"error": "PermissionDenied"}` | Sua conta não é ADMIN | Peça a um administrador |
-| `{"error": "LegalAcceptanceRequired"}` | Termo de tratamento de dados não aceito | Seção 1 |
-| Uma página com `CSRF verification failed` | O código de segurança não foi enviado (comando digitado sem o atalho `api`) | Use sempre `api ...`; se persistir, repita a seção 1 |
-| `{"error": "InvalidJSON"}` | O texto entre `-d '{ ... }'` está malformado | Confira aspas, vírgulas e colchetes; copie o bloco de novo |
-| `{"errors": {...}}` | Um ou mais campos inválidos; o código diz qual regra falhou | Tabela da seção 2 |
-| `{"error": "IncidentNotFound"}` | O número `<N>` não existe | `api "$BASE/security/incidents"` para achar o número |
-| `{"error": "InvalidStatusTransition", "status": ...}` | Salto de etapa não permitido | Seção 4 |
-| `{"error": "IncidentClosureBlocked", "reasons": [...]}` | Falta algo para encerrar | Seção 5 |
-| `{"error": "IncidentClosed"}` | O incidente já foi encerrado | Nada pode ser alterado; registre um novo incidente se for outro fato |
-| `{"error": "NoAffectedUsers"}` | Nenhum usuário ativo listado no incidente | Comunique por fora e registre com `DATA_SUBJECTS` (seção 6) |
-| `{"error": "AuditUnavailable"}` | A trilha de auditoria não pôde ser gravada; nada foi alterado | Chame a infraestrutura; o banco pode estar fora |
-| `POSTGRES: FAILED BackupConfigurationError` | Chave de backup ausente ou inválida | Infraestrutura corrige o `.env` |
-| `Could not decrypt the snapshot: InvalidTag` | Chave errada para este arquivo | Use a chave do período do arquivo |
+| `{"error": "AuthenticationRequired"}` | No session: the window was closed, the login failed or the `api` shortcut does not exist in this window | Repeat section 1 |
+| `{"error": "PermissionDenied"}` | Your account is not ADMIN | Ask an administrator |
+| `{"error": "LegalAcceptanceRequired"}` | Data processing terms not accepted | Section 1 |
+| A page with `CSRF verification failed` | The security code was not sent (command typed without the `api` shortcut) | Always use `api ...`; if it persists, repeat section 1 |
+| `{"error": "InvalidJSON"}` | The text between `-d '{ ... }'` is malformed | Check quotes, commas and brackets; copy the block again |
+| `{"errors": {...}}` | One or more invalid fields; the code says which rule failed | Table of section 2 |
+| `{"error": "IncidentNotFound"}` | The number `<N>` does not exist | `api "$BASE/security/incidents"` to find the number |
+| `{"error": "InvalidStatusTransition", "status": ...}` | Stage jump not allowed | Section 4 |
+| `{"error": "IncidentClosureBlocked", "reasons": [...]}` | Something is missing before closing | Section 5 |
+| `{"error": "IncidentClosed"}` | The incident has already been closed | Nothing can be changed; register a new incident if it is a new fact |
+| `{"error": "NoAffectedUsers"}` | No active user listed in the incident | Notify outside the system and record it with `DATA_SUBJECTS` (section 6) |
+| `{"error": "AuditUnavailable"}` | The audit trail could not be written; nothing was changed | Call the infrastructure teammate; the database may be down |
+| `POSTGRES: FAILED BackupConfigurationError` | Backup key missing or invalid | Infrastructure fixes the `.env` |
+| `Could not decrypt the snapshot: InvalidTag` | Wrong key for this file | Use the key of the file's period |
 
-## Glossário
+## Glossary
 
-- **ANPD**: Autoridade Nacional de Proteção de Dados, órgão que fiscaliza a LGPD e recebe a comunicação de incidentes.
-- **LGPD**: Lei Geral de Proteção de Dados Pessoais (Lei 13.709/2018).
-- **Titular**: a pessoa a quem os dados pessoais se referem. Neste manual, "pessoa afetada".
-- **Encarregado de dados**: a pessoa da empresa responsável pela comunicação com a ANPD e com os titulares; seu e-mail aparece nas mensagens enviadas (`INCIDENT_CONTACT_EMAIL`).
-- **Terminal**: programa onde comandos são digitados em texto. Os comandos deste manual são para o terminal do Linux, do macOS ou do Ubuntu no Windows (WSL).
-- **API**: a forma como programas conversam com o Índice. Os comandos `api ...` deste manual falam direto com ela, no lugar de uma tela.
-- **Token CSRF**: código de segurança exigido em toda operação que altera dados; o atalho `api` o envia automaticamente.
-- **Sessão**: o período em que você está autenticado. Fica guardada no arquivo `cookies.txt` da pasta onde você rodou a seção 1.
-- **Snapshot**: cópia de segurança do banco de dados em um momento, comprimida e criptografada.
-- **Cron**: agendador do servidor que executa os backups nos horários combinados.
-- **Trilha de auditoria**: registro de quem fez o quê e quando, que o banco de dados impede de editar ou apagar.
-- **Mailpit**: caixa de entrada de teste do ambiente de demonstração, que captura os e-mails em vez de enviá-los.
+- **ANPD**: Autoridade Nacional de Proteção de Dados, Brazil's national data protection authority, which enforces the LGPD and receives incident notifications.
+- **LGPD**: Lei Geral de Proteção de Dados Pessoais, Brazil's General Data Protection Law (Law 13.709/2018).
+- **Data subject**: the person the personal data refers to. In this manual, "affected person".
+- **Data protection officer**: the person in the company responsible for the communication with the ANPD and with the data subjects; their e-mail appears in the messages sent (`INCIDENT_CONTACT_EMAIL`).
+- **Terminal**: the program where commands are typed as text. The commands in this manual are for the Linux, macOS or Ubuntu-on-Windows (WSL) terminal.
+- **API**: the way programs talk to Índice. The `api ...` commands of this manual talk to it directly, in place of a screen.
+- **CSRF token**: security code required in every operation that changes data; the `api` shortcut sends it automatically.
+- **Session**: the period during which you are signed in. It is kept in the file `cookies.txt` in the folder where you ran section 1.
+- **Snapshot**: a backup copy of the database at one moment, compressed and encrypted.
+- **Cron**: the server's scheduler, which runs the backups at the agreed times.
+- **Audit trail**: the record of who did what and when, which the database prevents from being edited or deleted.
+- **Mailpit**: the test inbox of the demonstration environment, which captures the e-mails instead of sending them.
 
-## Resumo dos comandos
+## Command summary
 
-Depois da seção 1 (login e atalho `api`), na ordem de um incidente real:
+After section 1 (login and the `api` shortcut), in the order of a real incident:
 
 ```bash
-api -X POST "$BASE/security/incidents" -d '{ ...dados do incidente... }'                         # registrar (anote o id)
-api -X POST "$BASE/security/incidents/<N>/actions" -d '{"kind": "CONTAINMENT", "description": "..."}'   # medidas
-api -X POST "$BASE/security/incidents/<N>/status" -d '{"status": "CONTAINMENT"}'                # etapas, em ordem
+api -X POST "$BASE/security/incidents" -d '{ ...incident data... }'                               # register (write down the id)
+api -X POST "$BASE/security/incidents/<N>/actions" -d '{"kind": "CONTAINMENT", "description": "..."}'   # measures
+api -X POST "$BASE/security/incidents/<N>/status" -d '{"status": "CONTAINMENT"}'                # stages, in order
 api -X POST "$BASE/security/incidents/<N>/status" -d '{"status": "ANALYSIS"}'
-api -X PATCH "$BASE/security/incidents/<N>" -d '{"root_cause": "..."}'                            # causa raiz
+api -X PATCH "$BASE/security/incidents/<N>" -d '{"root_cause": "..."}'                            # root cause
 api -X POST "$BASE/security/incidents/<N>/status" -d '{"status": "RESOLVED"}'
-api "$BASE/security/incidents/<N>/subject-notifications"                                          # prévia do e-mail
-api -X POST "$BASE/security/incidents/<N>/subject-notifications"                                  # enviar aos afetados
-api -X POST "$BASE/security/incidents/<N>/notifications" -d '{"recipient": "AUTHORITY"}'          # ANPD comunicada
-api -X POST "$BASE/security/incidents/<N>/status" -d '{"status": "CLOSED"}'                      # encerrar
-api "$BASE/security/incidents/<N>"                                                                # consultar
-api "$BASE/security/backups"                                                                      # histórico de backups
+api "$BASE/security/incidents/<N>/subject-notifications"                                          # e-mail preview
+api -X POST "$BASE/security/incidents/<N>/subject-notifications"                                  # send to the affected people
+api -X POST "$BASE/security/incidents/<N>/notifications" -d '{"recipient": "AUTHORITY"}'          # ANPD notified
+api -X POST "$BASE/security/incidents/<N>/status" -d '{"status": "CLOSED"}'                      # close
+api "$BASE/security/incidents/<N>"                                                                # look up
+api "$BASE/security/backups"                                                                      # backup history
 ```
