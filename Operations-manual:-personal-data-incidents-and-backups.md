@@ -1,6 +1,6 @@
 # Operations manual: personal data incidents and backups
 
-Updated on 2026-11-20. Written for the person who will handle an incident in Índice without a programming background. What the system does and why is in [plan.md](https://github.com/Pragma-Co/backend-indice/blob/develop/docs/incident-response/plan.md); the short script for presenting the flow is in [demo.md](https://github.com/Pragma-Co/backend-indice/blob/develop/docs/incident-response/demo.md). This manual is the complete step by step: each stage says what to type, what will appear and what to do if it goes wrong.
+For the person who will handle an incident in Índice. What the system does and why is in [plan.md](https://github.com/Pragma-Co/backend-indice/blob/develop/docs/incident-response/plan.md); the short script for presenting the flow is in [demo.md](https://github.com/Pragma-Co/backend-indice/blob/develop/docs/incident-response/demo.md). This manual is the complete step by step: each stage says what to type, what will appear and what to do if it goes wrong.
 
 ## How it works, in one page
 
